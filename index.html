@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>⚕️ Overtime Calculator — Ethiopia</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#7b2ff7">
+<meta name="theme-color" content="#000000">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
 <style>
@@ -13,27 +13,28 @@
 
   body {
     font-family: 'Poppins', sans-serif;
-    background: linear-gradient(135deg, #7b2ff7 0%, #ff2d95 35%, #ff8c00 65%, #00c9a7 100%);
+    background: #000000;
     background-attachment: fixed;
     min-height: 100vh;
     padding: 16px 12px 28px;
     display: flex;
     justify-content: center;
     align-items: flex-start;
+    color-scheme: dark;
   }
 
   .card {
     width: 100%;
     max-width: 520px;
-    background: rgba(255,255,255,0.94);
+    background: #0d0d12;
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
     border-radius: 26px;
     padding: 18px 16px 20px;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,255,255,0.4) inset;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.08) inset;
+    border: 1px solid #1c1c26;
   }
 
-  /* ---------- HEADER ---------- */
   h1 {
     text-align: center;
     font-weight: 900;
@@ -54,27 +55,60 @@
     margin-bottom: 14px;
   }
 
-  /* ---------- RESULT SCREEN (TOP) ---------- */
+  /* ---------- MODE TOGGLE ---------- */
+  .mode-toggle {
+    display: flex;
+    background: #16161f;
+    border: 1px solid #2a2a3a;
+    border-radius: 14px;
+    padding: 4px;
+    margin-bottom: 14px;
+    gap: 4px;
+  }
+  .mode-toggle button {
+    flex: 1;
+    padding: 10px 8px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800;
+    font-style: italic;
+    font-size: 12px;
+    letter-spacing: 0.3px;
+    color: #8a8aa8;
+    background: transparent;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .mode-toggle button.active {
+    color: #fff;
+    background: linear-gradient(90deg, #ff2d95, #ff8c00);
+    box-shadow: 0 4px 14px rgba(255,80,140,0.4);
+  }
+
+  #singleSection.hide, #bulkSection.hide { display: none; }
+
+  /* ---------- SCREEN ---------- */
   .screen {
-    background: linear-gradient(145deg, #1e1e3a, #2a2a52);
+    background: linear-gradient(145deg, #101018, #181824);
     border-radius: 18px;
     padding: 16px 16px;
     margin-bottom: 16px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.35),
-                inset 0 2px 8px rgba(0,0,0,0.4),
-                inset 0 -1px 0 rgba(255,255,255,0.08);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.6),
+                inset 0 2px 8px rgba(0,0,0,0.6),
+                inset 0 -1px 0 rgba(255,255,255,0.06);
     position: relative;
     overflow: hidden;
+    border: 1px solid #1f1f2e;
   }
   .screen::before {
     content: '';
     position: absolute;
     top: 0; left: 0; right: 0;
     height: 40%;
-    background: linear-gradient(180deg, rgba(255,255,255,0.07), transparent);
+    background: linear-gradient(180deg, rgba(255,255,255,0.05), transparent);
     pointer-events: none;
   }
-
   .screen-row {
     display: flex;
     justify-content: space-between;
@@ -82,11 +116,10 @@
     padding: 6px 2px;
   }
   .screen-row + .screen-row {
-    border-top: 1px dashed rgba(255,255,255,0.15);
+    border-top: 1px dashed rgba(255,255,255,0.12);
     margin-top: 4px;
     padding-top: 10px;
   }
-
   .screen-label {
     font-size: 10px;
     font-weight: 800;
@@ -95,7 +128,6 @@
     letter-spacing: 0.6px;
     text-transform: uppercase;
   }
-
   .screen-value {
     font-size: 24px;
     font-weight: 900;
@@ -121,10 +153,9 @@
     filter: none;
     font-size: 14px;
   }
-
   .screen.flash .screen-value { transform: scale(1.08); }
 
-  /* ---------- TWO-COLUMN GRID ---------- */
+  /* ---------- TWO-COLUMN GRID (single mode) ---------- */
   .grid-wrap {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -138,19 +169,13 @@
     top: 4px; bottom: 4px;
     left: 50%;
     width: 1px;
-    background: linear-gradient(180deg, transparent, #d8d8e8, transparent);
+    background: linear-gradient(180deg, transparent, #2a2a3a, transparent);
     transform: translateX(-0.5px);
   }
-  .col {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: 0 8px;
-  }
+  .col { display: flex; flex-direction: column; gap: 10px; padding: 0 8px; }
   .col-left  { padding-left: 0; }
   .col-right { padding-right: 0; }
 
-  /* ---------- FIELD ---------- */
   .field label {
     display: block;
     font-weight: 800;
@@ -161,14 +186,14 @@
     line-height: 1.2;
     min-height: 25px;
   }
-  .lbl-orange  { color: #e67300; }
-  .lbl-blue    { color: #1e6bff; }
-  .lbl-magenta { color: #d1008f; }
-  .lbl-red     { color: #e02020; }
-  .lbl-green   { color: #12a150; }
-  .lbl-teal    { color: #009e8c; }
-  .lbl-coral   { color: #ff5e5e; }
-  .lbl-indigo  { color: #4b3fd6; }
+  .lbl-orange  { color: #ffa733; }
+  .lbl-blue    { color: #4d8bff; }
+  .lbl-magenta { color: #ff4dc4; }
+  .lbl-red     { color: #ff5c5c; }
+  .lbl-green   { color: #2ecc71; }
+  .lbl-teal    { color: #1ad6c0; }
+  .lbl-coral   { color: #ff8080; }
+  .lbl-indigo  { color: #7d6fff; }
 
   .field input {
     width: 100%;
@@ -176,24 +201,25 @@
     font-size: 15px;
     font-weight: 800;
     font-family: 'Poppins', sans-serif;
-    color: #2a2a4a;
-    background: #ffffff;
-    border: 2px solid #e0e0f0;
+    color: #f0f0ff;
+    background: #16161f;
+    border: 2px solid #2a2a3a;
     border-radius: 11px;
     outline: none;
     transition: all 0.2s;
     text-align: center;
   }
-  .field input::placeholder { color: #c0c0d8; font-weight: 600; font-style: italic; }
+  .field input::placeholder { color: #4a4a5e; font-weight: 600; font-style: italic; }
   .field input:focus {
     border-color: #7b2ff7;
-    box-shadow: 0 0 0 4px rgba(123,47,247,0.18);
+    box-shadow: 0 0 0 4px rgba(123,47,247,0.28);
+    background: #1a1a26;
   }
   .field input::-webkit-outer-spin-button,
   .field input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
   .field input[type=number] { -moz-appearance: textfield; }
 
-  /* ---------- FULL-WIDTH BUTTON ---------- */
+  /* ---------- BUTTONS ---------- */
   .calc-btn {
     width: 100%;
     padding: 16px;
@@ -218,27 +244,209 @@
     50%     { background-position: 100% 50%; }
   }
 
-  /* ---------- WARNING ---------- */
+  .add-btn {
+    width: 100%;
+    padding: 14px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    font-style: italic;
+    letter-spacing: 0.5px;
+    color: #fff;
+    background: linear-gradient(90deg, #00c9a7, #2a5298);
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0,201,167,0.4);
+    transition: all 0.2s;
+    margin-bottom: 12px;
+  }
+  .add-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(0,201,167,0.55); }
+  .add-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* ---------- PERSON CARD ---------- */
+  .person-card {
+    background: #12121a;
+    border: 1px solid #24243a;
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .person-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .person-title {
+    font-size: 12px;
+    font-weight: 900;
+    font-style: italic;
+    background: linear-gradient(90deg, #7b2ff7, #ff2d95);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .delete-btn {
+    background: #2a1a1f;
+    color: #ff5c5c;
+    border: 1px solid #4a2a30;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+  }
+  .delete-btn:hover { background: #3a1f28; }
+
+  .person-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .person-grid .full { grid-column: 1 / -1; }
+  .person-grid label {
+    font-size: 9.5px;
+    min-height: auto;
+    margin-bottom: 3px;
+  }
+  .person-grid input { font-size: 13px; padding: 7px 8px; }
+
+  .person-subtotal {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed #2a2a3a;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 800;
+    font-style: italic;
+  }
+  .person-subtotal .st-hrs { color: #00d9b5; }
+  .person-subtotal .st-pay { color: #ff7ac4; }
+
+  /* ---------- RESULTS TABLE ---------- */
+  .results-table-wrap {
+    margin-top: 14px;
+    overflow-x: auto;
+    border-radius: 14px;
+    border: 1px solid #24243a;
+  }
+  table.results {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.5px;
+    min-width: 460px;
+  }
+  table.results th {
+    background: #16161f;
+    color: #9aa0c9;
+    font-weight: 800;
+    font-style: italic;
+    text-transform: uppercase;
+    font-size: 9px;
+    letter-spacing: 0.4px;
+    padding: 9px 6px;
+    text-align: left;
+    border-bottom: 1px solid #24243a;
+  }
+  table.results th:first-child { text-align: center; width: 28px; }
+  table.results td {
+    padding: 8px 6px;
+    color: #d0d0e0;
+    font-weight: 700;
+    border-bottom: 1px solid #1c1c26;
+    white-space: nowrap;
+  }
+  table.results td:first-child { text-align: center; color: #6a6a85; }
+  table.results td.hrs { color: #00d9b5; font-weight: 800; }
+  table.results td.pay { color: #ff7ac4; font-weight: 800; }
+  table.results tr.total-row td {
+    background: #16161f;
+    font-weight: 900;
+    font-style: italic;
+    border-bottom: none;
+  }
+  table.results tr.total-row td.hrs { color: #4cd964; }
+  table.results tr.total-row td.pay { color: #ff8c00; }
+
+  /* ---------- EXPORT BUTTONS ---------- */
+  .export-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .export-row button {
+    flex: 1;
+    padding: 13px 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    font-style: italic;
+    border: none;
+    border-radius: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: #fff;
+  }
+  .btn-excel { background: linear-gradient(90deg, #1d6f42, #2ecc71); box-shadow: 0 5px 16px rgba(46,204,113,0.35); }
+  .btn-word  { background: linear-gradient(90deg, #2a5298, #4d8bff); box-shadow: 0 5px 16px rgba(77,139,255,0.35); }
+  .export-row button:hover { transform: translateY(-1px); }
+  .export-row button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .clear-btn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 11px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    font-style: italic;
+    color: #ff5c5c;
+    background: transparent;
+    border: 1px solid #3a1f28;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+  .clear-btn:hover { background: #1a0f14; }
+
+  /* ---------- MISC ---------- */
   .warn {
     display: none;
     margin-top: 10px;
     padding: 9px 12px;
-    background: #fff4e0;
+    background: #2a1e00;
     border-left: 4px solid #ffb300;
     border-radius: 8px;
     font-size: 11px;
     font-weight: 700;
     font-style: italic;
-    color: #a06800;
+    color: #ffcc66;
+  }
+  .cap-note {
+    text-align: center;
+    font-size: 10px;
+    font-weight: 800;
+    font-style: italic;
+    color: #ffa733;
+    margin-bottom: 10px;
+  }
+  .empty-note {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    font-style: italic;
+    color: #6a6a85;
+    padding: 18px 10px;
   }
 
-  /* ---------- FOOTER NOTE ---------- */
   .note {
     margin-top: 14px;
     font-size: 10px;
     font-weight: 600;
     font-style: italic;
-    color: #8a8aa8;
+    color: #6a6a85;
     text-align: center;
     line-height: 1.5;
   }
@@ -255,65 +463,107 @@
   <h1>⚕️ OVERTIME CALCULATOR ⚕️</h1>
   <p class="subtitle">For Health Professionals in Ethiopia</p>
 
-  <!-- ===== RESULT SCREEN (TOP) ===== -->
-  <div class="screen" id="screen">
-    <div class="screen-row screen-hours">
-      <span class="screen-label">Total Hours</span>
-      <span class="screen-value" id="screenHours">0 hrs</span>
-    </div>
-    <div class="screen-row screen-pay hidden-pay" id="payRow">
-      <span class="screen-label">Total Pay</span>
-      <span class="screen-value" id="screenPay">Enter salary</span>
-    </div>
+  <!-- MODE TOGGLE -->
+  <div class="mode-toggle">
+    <button id="btnSingle" class="active" onclick="setMode('single')">One Person</button>
+    <button id="btnBulk" onclick="setMode('bulk')">Multiple People</button>
   </div>
 
-  <!-- ===== TWO-COLUMN INPUTS ===== -->
-  <div class="grid-wrap">
-    <!-- LEFT COLUMN -->
-    <div class="col col-left">
-      <div class="field">
-        <label class="lbl-orange">Gross Salary (ETB)<br><span style="font-weight:600;">optional</span></label>
-        <input type="number" id="salary" placeholder="Optional" min="0" step="0.01">
+  <!-- ================= SINGLE MODE ================= -->
+  <div id="singleSection">
+    <div class="screen" id="screenSingle">
+      <div class="screen-row screen-hours">
+        <span class="screen-label">Total Hours</span>
+        <span class="screen-value" id="screenHours">0 hrs</span>
       </div>
-      <div class="field">
-        <label class="lbl-blue">Normal Night<br>(Sun–Thu)</label>
-        <input type="number" id="normalNight" placeholder="0" min="0" step="1">
-      </div>
-      <div class="field">
-        <label class="lbl-magenta">Weekend Night<br>(Fri–Sat)</label>
-        <input type="number" id="weekendNight" placeholder="0" min="0" step="1">
-      </div>
-      <div class="field">
-        <label class="lbl-red">Holiday Night</label>
-        <input type="number" id="holidayNight" placeholder="0" min="0" step="1">
+      <div class="screen-row screen-pay hidden-pay" id="payRowSingle">
+        <span class="screen-label">Total Pay</span>
+        <span class="screen-value" id="screenPay">Enter salary</span>
       </div>
     </div>
 
-    <!-- RIGHT COLUMN -->
-    <div class="col col-right">
-      <div class="field">
-        <label class="lbl-green">Normal Day /<br>Day-Call (Mon–Fri)</label>
-        <input type="number" id="normalDay" placeholder="0" min="0" step="1">
+    <div class="grid-wrap">
+      <div class="col col-left">
+        <div class="field">
+          <label class="lbl-orange">Gross Salary (ETB)<br><span style="font-weight:600;">optional</span></label>
+          <input type="number" id="salary" placeholder="Optional" min="0" step="0.01">
+        </div>
+        <div class="field">
+          <label class="lbl-blue">Normal Night<br>(Sun–Thu)</label>
+          <input type="number" id="normalNight" placeholder="0" min="0" step="1">
+        </div>
+        <div class="field">
+          <label class="lbl-magenta">Weekend Night<br>(Fri–Sat)</label>
+          <input type="number" id="weekendNight" placeholder="0" min="0" step="1">
+        </div>
+        <div class="field">
+          <label class="lbl-red">Holiday Night</label>
+          <input type="number" id="holidayNight" placeholder="0" min="0" step="1">
+        </div>
       </div>
-      <div class="field">
-        <label class="lbl-teal">Weekend Day<br>(Sat–Sun)</label>
-        <input type="number" id="weekendDay" placeholder="0" min="0" step="1">
-      </div>
-      <div class="field">
-        <label class="lbl-coral">Holiday Day</label>
-        <input type="number" id="holidayDay" placeholder="0" min="0" step="1">
-      </div>
-      <div class="field">
-        <label class="lbl-indigo">On-Call Hours</label>
-        <input type="number" id="oncall" placeholder="0" min="0" step="0.5">
+      <div class="col col-right">
+        <div class="field">
+          <label class="lbl-green">Normal Day /<br>Day-Call (Mon–Fri)</label>
+          <input type="number" id="normalDay" placeholder="0" min="0" step="1">
+        </div>
+        <div class="field">
+          <label class="lbl-teal">Weekend Day<br>(Sat–Sun)</label>
+          <input type="number" id="weekendDay" placeholder="0" min="0" step="1">
+        </div>
+        <div class="field">
+          <label class="lbl-coral">Holiday Day</label>
+          <input type="number" id="holidayDay" placeholder="0" min="0" step="1">
+        </div>
+        <div class="field">
+          <label class="lbl-indigo">On-Call Hours</label>
+          <input type="number" id="oncall" placeholder="0" min="0" step="0.5">
+        </div>
       </div>
     </div>
+
+    <button class="calc-btn" onclick="calculateSingle()">CALCULATE</button>
+    <div class="warn" id="warnSingle"></div>
   </div>
 
-  <!-- ===== FULL-WIDTH BUTTON ===== -->
-  <button class="calc-btn" onclick="calculate()">CALCULATE</button>
+  <!-- ================= BULK MODE ================= -->
+  <div id="bulkSection" class="hide">
+    <div class="screen" id="screenBulk">
+      <div class="screen-row screen-hours">
+        <span class="screen-label" id="bulkHoursLabel">Total Hours (0)</span>
+        <span class="screen-value" id="bulkHours">0 hrs</span>
+      </div>
+      <div class="screen-row screen-pay hidden-pay" id="payRowBulk">
+        <span class="screen-label">Total Pay</span>
+        <span class="screen-value" id="bulkPay">0.00 ETB</span>
+      </div>
+    </div>
 
-  <div class="warn" id="warn"></div>
+    <div class="cap-note" id="capNote" style="display:none;">⚠ Maximum 25 people reached</div>
+    <button class="add-btn" id="addPersonBtn" onclick="addPerson()">+ ADD PERSON (0 / 25)</button>
+
+    <div id="personList"></div>
+    <div class="empty-note" id="emptyNote">No people added yet.<br>Tap "+ Add Person" to start.</div>
+
+    <div id="resultsArea" style="display:none;">
+      <div class="results-table-wrap">
+        <table class="results" id="resultsTable">
+          <thead>
+            <tr>
+              <th>#</th><th>Name</th><th>Gross</th><th>On-Call</th><th>Hrs</th><th>Pay</th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody"></tbody>
+        </table>
+      </div>
+
+      <div class="export-row">
+        <button class="btn-excel" onclick="exportExcel()">📥 Excel</button>
+        <button class="btn-word" onclick="exportWord()">📄 Word</button>
+      </div>
+    </div>
+
+    <button class="clear-btn" onclick="clearAll()">🗑 Clear All</button>
+  </div>
 
   <p class="note">
     ⓘ Hourly rate = Gross Salary ÷ 240 · Per Ethiopian Labor Proclamation 1156/2019
@@ -321,77 +571,488 @@
 </div>
 
 <script>
-  // Register service worker (for PWA install)
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('sw.js').catch(() => {});
+/* ================= PWA SERVICE WORKER ================= */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+
+/* ================= CONSTANTS & STATE ================= */
+const MAX_PEOPLE = 25;
+const HOUR_MAP = {
+  normalNight: 12, weekendNight: 30, holidayNight: 37.5,
+  normalDay: 8, weekendDay: 16, holidayDay: 20
+};
+const FIELD_LABELS = {
+  salary: 'Gross Salary', normalNight: 'Normal Night', weekendNight: 'Weekend Night',
+  holidayNight: 'Holiday Night', normalDay: 'Normal Day', weekendDay: 'Weekend Day',
+  holidayDay: 'Holiday Day', oncall: 'On-Call Hours'
+};
+const FIELD_COLORS = {
+  salary: 'lbl-orange', normalNight: 'lbl-blue', weekendNight: 'lbl-magenta',
+  holidayNight: 'lbl-red', normalDay: 'lbl-green', weekendDay: 'lbl-teal',
+  holidayDay: 'lbl-coral', oncall: 'lbl-indigo'
+};
+
+let currentMode = 'single';
+let people = [];   // { id, name, salary, normalNight, ... }
+
+/* ================= MODE SWITCH ================= */
+function setMode(mode) {
+  currentMode = mode;
+  document.getElementById('btnSingle').classList.toggle('active', mode === 'single');
+  document.getElementById('btnBulk').classList.toggle('active', mode === 'bulk');
+  document.getElementById('singleSection').classList.toggle('hide', mode !== 'single');
+  document.getElementById('bulkSection').classList.toggle('hide', mode !== 'bulk');
+  saveState();
+}
+
+/* ================= CALC HELPERS ================= */
+function numVal(el) {
+  const v = parseFloat(el.value);
+  return isNaN(v) || v < 0 ? 0 : v;
+}
+
+function computePerson(p) {
+  const shiftHours =
+      (p.normalNight  || 0) * 12
+    + (p.weekendNight || 0) * 30
+    + (p.holidayNight || 0) * 37.5
+    + (p.normalDay    || 0) * 8
+    + (p.weekendDay   || 0) * 16
+    + (p.holidayDay   || 0) * 20;
+  const totalHours = shiftHours + (p.oncall || 0);
+  const pay = p.salary > 0 ? totalHours * (p.salary / 240) : 0;
+  return { totalHours, pay };
+}
+
+function formatHours(n) {
+  return Number.isInteger(n) ? n.toString() : n.toFixed(2).replace(/\.?0+$/, '');
+}
+function formatMoney(n) {
+  return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+/* ================= SINGLE MODE ================= */
+function calculateSingle() {
+  const p = {
+    salary:        numVal(document.getElementById('salary')),
+    normalNight:   numVal(document.getElementById('normalNight')),
+    weekendNight:  numVal(document.getElementById('weekendNight')),
+    holidayNight:  numVal(document.getElementById('holidayNight')),
+    normalDay:     numVal(document.getElementById('normalDay')),
+    weekendDay:    numVal(document.getElementById('weekendDay')),
+    holidayDay:    numVal(document.getElementById('holidayDay')),
+    oncall:        numVal(document.getElementById('oncall'))
+  };
+  const { totalHours, pay } = computePerson(p);
+
+  document.getElementById('screenHours').textContent = formatHours(totalHours) + ' hrs';
+
+  const payRow = document.getElementById('payRowSingle');
+  const payEl  = document.getElementById('screenPay');
+  if (p.salary > 0) {
+    payEl.textContent = formatMoney(pay) + ' ETB';
+    payRow.classList.remove('hidden-pay');
+  } else {
+    payEl.textContent = 'Enter salary';
+    payRow.classList.add('hidden-pay');
+  }
+
+  flashScreen('screenSingle');
+
+  const warnEl = document.getElementById('warnSingle');
+  if (totalHours === 0) {
+    warnEl.textContent = '⚠ No shift counts or on-call hours entered — total is 0.';
+    warnEl.style.display = 'block';
+  } else {
+    warnEl.style.display = 'none';
+  }
+  saveState();
+}
+
+function flashScreen(id) {
+  const s = document.getElementById(id);
+  s.classList.add('flash');
+  setTimeout(() => s.classList.remove('flash'), 300);
+}
+
+/* ================= BULK MODE ================= */
+function addPerson() {
+  if (people.length >= MAX_PEOPLE) return;
+  people.push({
+    id: Date.now() + Math.random(),
+    name: '', salary: '', normalNight: '', weekendNight: '', holidayNight: '',
+    normalDay: '', weekendDay: '', holidayDay: '', oncall: ''
+  });
+  renderPeople();
+  saveState();
+}
+
+function deletePerson(id) {
+  people = people.filter(p => p.id !== id);
+  renderPeople();
+  saveState();
+}
+
+function updatePerson(id, field, value) {
+  const p = people.find(x => x.id === id);
+  if (!p) return;
+  p[field] = value;
+  updateSubtals();
+  updateBulkSummary();
+  saveState();
+}
+
+function renderPeople() {
+  const list = document.getElementById('personList');
+  list.innerHTML = '';
+  document.getElementById('emptyNote').style.display = people.length ? 'none' : 'block';
+
+  people.forEach((p, i) => {
+    const card = document.createElement('div');
+    card.className = 'person-card';
+    card.innerHTML = `
+      <div class="person-header">
+        <span class="person-title">Person ${i + 1}</span>
+        <button class="delete-btn" onclick="deletePerson(${p.id})">🗑 Delete</button>
+      </div>
+      <div class="person-grid">
+        <div class="field full">
+          <label class="lbl-orange">Name</label>
+          <input type="text" data-id="${p.id}" data-field="name"
+                 value="${escapeHtml(p.name)}" placeholder="Full name"
+                 style="text-align:left;" oninput="updatePerson(${p.id},'name',this.value)">
+        </div>
+        <div class="field full">
+          <label class="lbl-orange">Gross Salary (ETB)</label>
+          <input type="number" data-id="${p.id}" data-field="salary"
+                 value="${p.salary}" placeholder="0" min="0" step="0.01"
+                 oninput="updatePerson(${p.id},'salary',this.value)">
+        </div>
+        <div class="field">
+          <label class="lbl-blue">Normal Night</label>
+          <input type="number" data-id="${p.id}" data-field="normalNight"
+                 value="${p.normalNight}" placeholder="0" min="0"
+                 oninput="updatePerson(${p.id},'normalNight',this.value)">
+        </div>
+        <div class="field">
+          <label class="lbl-magenta">Weekend Night</label>
+          <input type="number" data-id="${p.id}" data-field="weekendNight"
+                 value="${p.weekendNight}" placeholder="0" min="0"
+                 oninput="updatePerson(${p.id},'weekendNight',this.value)">
+        </div>
+        <div class="field">
+          <label class="lbl-red">Holiday Night</label>
+          <input type="number" data-id="${p.id}" data-field="holidayNight"
+                 value="${p.holidayNight}" placeholder="0" min="0"
+                 oninput="updatePerson(${p.id},'holidayNight',this.value)">
+        </div>
+        <div class="field">
+          <label class="lbl-green">Normal Day</label>
+          <input type="number" data-id="${p.id}" data-field="normalDay"
+                 value="${p.normalDay}" placeholder="0" min="0"
+                 oninput="updatePerson(${p.id},'normalDay',this.value)">
+        </div>
+        <div class="field">
+          <label class="lbl-teal">Weekend Day</label>
+          <input type="number" data-id="${p.id}" data-field="weekendDay"
+                 value="${p.weekendDay}" placeholder="0" min="0"
+                 oninput="updatePerson(${p.id},'weekendDay',this.value)">
+        </div>
+        <div class="field">
+          <label class="lbl-coral">Holiday Day</label>
+          <input type="number" data-id="${p.id}" data-field="holidayDay"
+                 value="${p.holidayDay}" placeholder="0" min="0"
+                 oninput="updatePerson(${p.id},'holidayDay',this.value)">
+        </div>
+        <div class="field">
+          <label class="lbl-indigo">On-Call Hours</label>
+          <input type="number" data-id="${p.id}" data-field="oncall"
+                 value="${p.oncall}" placeholder="0" min="0" step="0.5"
+                 oninput="updatePerson(${p.id},'oncall',this.value)">
+        </div>
+      </div>
+      <div class="person-subtotal">
+        <span class="st-hrs" id="st-hrs-${p.id}">0 hrs</span>
+        <span class="st-pay" id="st-pay-${p.id}">0.00 ETB</span>
+      </div>
+    `;
+    list.appendChild(card);
+  });
+
+  // Update add button + cap note
+  const addBtn = document.getElementById('addPersonBtn');
+  addBtn.textContent = `+ ADD PERSON (${people.length} / ${MAX_PEOPLE})`;
+  addBtn.disabled = people.length >= MAX_PEOPLE;
+  document.getElementById('capNote').style.display = people.length >= MAX_PEOPLE ? 'block' : 'none';
+
+  updateSubtals();
+  updateBulkSummary();
+}
+
+function updateSubtals() {
+  people.forEach(p => {
+    const v = makeNumericPerson(p);
+    const { totalHours, pay } = computePerson(v);
+    const hEl = document.getElementById('st-hrs-' + p.id);
+    const pEl = document.getElementById('st-pay-' + p.id);
+    if (hEl) hEl.textContent = formatHours(totalHours) + ' hrs';
+    if (pEl) pEl.textContent = pay > 0 ? formatMoney(pay) + ' ETB' : '— ETB';
+  });
+}
+
+function makeNumericPerson(p) {
+  const conv = v => { const n = parseFloat(v); return isNaN(n) || n < 0 ? 0 : n; };
+  return {
+    salary: conv(p.salary), normalNight: conv(p.normalNight),
+    weekendNight: conv(p.weekendNight), holidayNight: conv(p.holidayNight),
+    normalDay: conv(p.normalDay), weekendDay: conv(p.weekendDay),
+    holidayDay: conv(p.holidayDay), oncall: conv(p.oncall)
+  };
+}
+
+function updateBulkSummary() {
+  let totalHrs = 0, totalPay = 0;
+  const rows = [];
+
+  people.forEach((p, i) => {
+    const v = makeNumericPerson(p);
+    const { totalHours, pay } = computePerson(v);
+    totalHrs += totalHours;
+    totalPay += pay;
+    rows.push({ idx: i + 1, name: p.name || `Person ${i + 1}`, salary: v.salary,
+                oncall: v.oncall, hrs: totalHours, pay });
+  });
+
+  // Summary screen
+  document.getElementById('bulkHoursLabel').textContent = `Total Hours (${people.length})`;
+  document.getElementById('bulkHours').textContent = formatHours(totalHrs) + ' hrs';
+  document.getElementById('bulkPay').textContent = formatMoney(totalPay) + ' ETB';
+  const payRow = document.getElementById('payRowBulk');
+  if (people.length > 0) payRow.classList.remove('hidden-pay');
+  else payRow.classList.add('hidden-pay');
+
+  // Results table
+  const resultsArea = document.getElementById('resultsArea');
+  const tbody = document.getElementById('resultsBody');
+  if (people.length === 0) {
+    resultsArea.style.display = 'none';
+    return;
+  }
+  resultsArea.style.display = 'block';
+
+  tbody.innerHTML = '';
+  rows.forEach(r => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${r.idx}</td>
+      <td>${escapeHtml(r.name)}</td>
+      <td>${r.salary > 0 ? formatMoney(r.salary) : '—'}</td>
+      <td>${formatHours(r.oncall)}</td>
+      <td class="hrs">${formatHours(r.hrs)}</td>
+      <td class="pay">${r.pay > 0 ? formatMoney(r.pay) : '—'}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  // Grand total row
+  const totalOnCall = rows.reduce((s, r) => s + r.oncall, 0);
+  const totalRow = document.createElement('tr');
+  totalRow.className = 'total-row';
+  totalRow.innerHTML = `
+    <td>Σ</td>
+    <td>Grand Total</td>
+    <td>—</td>
+    <td>${formatHours(totalOnCall)}</td>
+    <td class="hrs">${formatHours(totalHrs)}</td>
+    <td class="pay">${formatMoney(totalPay)}</td>
+  `;
+  tbody.appendChild(totalRow);
+}
+
+function clearAll() {
+  if (!confirm('Delete all people and clear all fields? This cannot be undone.')) return;
+  people = [];
+  // Also clear single mode fields
+  ['salary','normalNight','weekendNight','holidayNight',
+   'normalDay','weekendDay','holidayDay','oncall'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  document.getElementById('screenHours').textContent = '0 hrs';
+  document.getElementById('screenPay').textContent = 'Enter salary';
+  document.getElementById('payRowSingle').classList.add('hidden-pay');
+  renderPeople();
+  saveState();
+}
+
+function escapeHtml(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+
+/* ================= EXPORT ================= */
+function buildExportRows() {
+  const rows = [];
+  let totalOnCall = 0, totalHrs = 0, totalPay = 0;
+  people.forEach((p, i) => {
+    const v = makeNumericPerson(p);
+    const { totalHours, pay } = computePerson(v);
+    totalOnCall += v.oncall;
+    totalHrs += totalHours;
+    totalPay += pay;
+    rows.push({
+      idx: i + 1,
+      name: p.name || `Person ${i + 1}`,
+      salary: v.salary,
+      oncall: v.oncall,
+      hrs: totalHours,
+      pay: pay
     });
-  }
+  });
+  return { rows, totalOnCall, totalHrs, totalPay };
+}
 
-  function getNum(id) {
-    const v = parseFloat(document.getElementById(id).value);
-    return isNaN(v) || v < 0 ? 0 : v;
-  }
+function todayString() {
+  const d = new Date();
+  return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' });
+}
 
-  function calculate() {
-    const normalNight  = getNum('normalNight');
-    const weekendNight = getNum('weekendNight');
-    const holidayNight = getNum('holidayNight');
-    const normalDay    = getNum('normalDay');
-    const weekendDay   = getNum('weekendDay');
-    const holidayDay   = getNum('holidayDay');
-    const oncall       = getNum('oncall');
-    const salary       = getNum('salary');
+function exportExcel() {
+  if (people.length === 0) { alert('Add at least one person first.'); return; }
+  const { rows, totalOnCall, totalHrs, totalPay } = buildExportRows();
 
-    const shiftHours =
-        normalNight  * 12
-      + weekendNight * 30
-      + holidayNight * 37.5
-      + normalDay    * 8
-      + weekendDay   * 16
-      + holidayDay   * 20;
+  let csv = '';
+  csv += '"Overtime Calculation Report"\n';
+  csv += `"Date: ${todayString()}"\n`;
+  csv += '"Health Professionals in Ethiopia"\n\n';
+  csv += '"#","Name","Gross Salary (ETB)","On-Call (hrs)","Total Hours","Total Pay (ETB)"\n';
 
-    const totalHours = shiftHours + oncall;
+  rows.forEach(r => {
+    csv += `${r.idx},"${r.name.replace(/"/g, '""')}",${r.salary.toFixed(2)},${formatHours(r.oncall)},${formatHours(r.hrs)},${r.pay.toFixed(2)}\n`;
+  });
+  csv += `,"Grand Total","",${formatHours(totalOnCall)},${formatHours(totalHrs)},${totalPay.toFixed(2)}\n`;
 
-    const screenHoursEl = document.getElementById('screenHours');
-    const screenPayEl   = document.getElementById('screenPay');
-    const payRow        = document.getElementById('payRow');
-    const screen        = document.getElementById('screen');
-    const warnEl        = document.getElementById('warn');
+  downloadFile(csv, `overtime_${dateFilePart()}.csv`, 'text/csv;charset=utf-8;');
+}
 
-    screenHoursEl.textContent = formatHours(totalHours) + ' hrs';
+function exportWord() {
+  if (people.length === 0) { alert('Add at least one person first.'); return; }
+  const { rows, totalOnCall, totalHrs, totalPay } = buildExportRows();
 
-    if (salary > 0) {
-      const hourlyRate = salary / 240;
-      const totalPay   = totalHours * hourlyRate;
-      screenPayEl.textContent = formatMoney(totalPay) + ' ETB';
-      payRow.classList.remove('hidden-pay');
-    } else {
-      screenPayEl.textContent = 'Enter salary';
-      payRow.classList.add('hidden-pay');
-    }
+  let html = `
+    <html xmlns:o="urn:schemas-microsoft-com:office:office"
+          xmlns:w="urn:schemas-microsoft-com:office:word"
+          xmlns="http://www.w3.org/TR/REC-html40">
+    <head><meta charset="utf-8">
+    <style>
+      body { font-family: Calibri, Arial, sans-serif; padding: 24px; }
+      h1 { color: #1e3c72; font-size: 20pt; margin-bottom: 4px; }
+      .meta { color: #666; font-size: 11pt; margin-bottom: 16px; }
+      table { border-collapse: collapse; width: 100%; margin-top: 10px; }
+      th { background: #1e3c72; color: #fff; padding: 8px; text-align: left; font-size: 10pt; }
+      td { padding: 7px 8px; border: 1px solid #ddd; font-size: 10pt; }
+      tr:nth-child(even) td { background: #f5f7fc; }
+      tr.total td { background: #1e3c72; color: #fff; font-weight: bold; }
+    </style></head><body>
+    <h1>Overtime Calculation Report</h1>
+    <div class="meta">Date: ${todayString()} &nbsp;·&nbsp; Health Professionals in Ethiopia</div>
+    <table>
+      <thead><tr>
+        <th>#</th><th>Name</th><th>Gross Salary (ETB)</th>
+        <th>On-Call (hrs)</th><th>Total Hours</th><th>Total Pay (ETB)</th>
+      </tr></thead>
+      <tbody>`;
 
-    screen.classList.add('flash');
-    setTimeout(() => screen.classList.remove('flash'), 300);
+  rows.forEach(r => {
+    html += `<tr>
+      <td>${r.idx}</td>
+      <td>${escapeHtml(r.name)}</td>
+      <td>${r.salary > 0 ? formatMoney(r.salary) : '—'}</td>
+      <td>${formatHours(r.oncall)}</td>
+      <td>${formatHours(r.hrs)}</td>
+      <td>${r.pay > 0 ? formatMoney(r.pay) : '—'}</td>
+    </tr>`;
+  });
 
-    if (totalHours === 0) {
-      warnEl.textContent = '⚠ No shift counts or on-call hours entered — total is 0.';
-      warnEl.style.display = 'block';
-    } else {
-      warnEl.style.display = 'none';
-    }
-  }
+  html += `<tr class="total">
+      <td>Σ</td><td>Grand Total</td><td>—</td>
+      <td>${formatHours(totalOnCall)}</td>
+      <td>${formatHours(totalHrs)}</td>
+      <td>${formatMoney(totalPay)}</td>
+    </tr>
+    </tbody></table>
+    </body></html>`;
 
-  function formatHours(n) {
-    return Number.isInteger(n) ? n.toString() : n.toFixed(2).replace(/\.?0+$/, '');
-  }
+  downloadFile(html, `overtime_${dateFilePart()}.doc`, 'application/msword;charset=utf-8;');
+}
 
-  function formatMoney(n) {
-    return n.toLocaleString('en-US', {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2
+function dateFilePart() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+
+function downloadFile(content, filename, mime) {
+  const blob = new Blob(['\uFEFF' + content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
+/* ================= PERSISTENCE ================= */
+function saveState() {
+  try {
+    const single = {};
+    ['salary','normalNight','weekendNight','holidayNight',
+     'normalDay','weekendDay','holidayDay','oncall'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) single[id] = el.value;
     });
-  }
+    localStorage.setItem('ot_state_v1', JSON.stringify({
+      mode: currentMode,
+      single,
+      people
+    }));
+  } catch (e) {}
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem('ot_state_v1');
+    if (!raw) return;
+    const s = JSON.parse(raw);
+    if (s.mode) setMode(s.mode);
+    if (s.single) {
+      Object.entries(s.single).forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (el) el.value = val;
+      });
+    }
+    if (Array.isArray(s.people)) {
+      people = s.people;
+      renderPeople();
+    }
+  } catch (e) {}
+}
+
+/* Auto-save single-mode fields as user types */
+['salary','normalNight','weekendNight','holidayNight',
+ 'normalDay','weekendDay','holidayDay','oncall'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('input', saveState);
+});
+
+/* ================= INIT ================= */
+loadState();
+if (people.length === 0) renderPeople();
 </script>
 
 </body>
