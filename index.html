@@ -60,7 +60,7 @@
     text-shadow: 0 1px 2px rgba(0,0,0,0.4);
   }
 
-  /* MODE TOGGLE */
+  /* MODE TOGGLE (TEAL ACTIVE) */
   .mode-toggle {
     display: flex;
     background: rgba(0,0,0,0.3);
@@ -86,8 +86,8 @@
   }
   .mode-toggle button.active {
     color: #fff;
-    background: #000000;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+    background: #00c9a7;
+    box-shadow: 0 4px 14px rgba(0,201,167,0.5);
   }
 
   #singleSection.hide, #bulkSection.hide { display: none; }
@@ -172,26 +172,19 @@
   .col-left  { padding-left: 0; }
   .col-right { padding-right: 0; }
 
+  /* FIELDS (WHITE BOLD ITALIC LABELS) */
   .field label {
     display: block;
     font-weight: 800;
-    font-size: 10px;
+    font-size: 10.5px;
     margin-bottom: 4px;
     font-style: italic;
     letter-spacing: 0.2px;
     line-height: 1.2;
     min-height: 24px;
-    text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5); /* Shadow keeps white text readable on the bright gradient */
   }
-
-  .lbl-orange  { color: #ffa733; }
-  .lbl-blue    { color: #4d8bff; }
-  .lbl-magenta { color: #ff4dc4; }
-  .lbl-red     { color: #ff5c5c; }
-  .lbl-green   { color: #2ecc71; }
-  .lbl-teal    { color: #1ad6c0; }
-  .lbl-coral   { color: #ff8080; }
-  .lbl-indigo  { color: #7d6fff; }
 
   .field input {
     width: 100%;
@@ -352,37 +345,37 @@
     <div class="grid-wrap">
       <div class="col col-left">
         <div class="field">
-          <label class="lbl-orange">Gross Salary (ETB)<br><span style="font-weight:600;">optional</span></label>
+          <label>Gross Salary (ETB)<br><span style="font-weight:600;">optional</span></label>
           <input type="number" id="salary" placeholder="Optional" min="0" step="0.01">
         </div>
         <div class="field">
-          <label class="lbl-blue">Normal Night<br>(Sun–Thu)</label>
+          <label>Normal Night<br>(Sun–Thu)</label>
           <input type="number" id="normalNight" placeholder="0" min="0" step="1">
         </div>
         <div class="field">
-          <label class="lbl-magenta">Weekend Night<br>(Fri–Sat)</label>
+          <label>Weekend Night<br>(Fri–Sat)</label>
           <input type="number" id="weekendNight" placeholder="0" min="0" step="1">
         </div>
         <div class="field">
-          <label class="lbl-red">Holiday Night</label>
+          <label>Holiday Night</label>
           <input type="number" id="holidayNight" placeholder="0" min="0" step="1">
         </div>
       </div>
       <div class="col col-right">
         <div class="field">
-          <label class="lbl-green">Normal Day /<br>Day-Call (Mon–Fri)</label>
+          <label>Normal Day /<br>Day-Call (Mon–Fri)</label>
           <input type="number" id="normalDay" placeholder="0" min="0" step="1">
         </div>
         <div class="field">
-          <label class="lbl-teal">Weekend Day<br>(Sat–Sun)</label>
+          <label>Weekend Day<br>(Sat–Sun)</label>
           <input type="number" id="weekendDay" placeholder="0" min="0" step="1">
         </div>
         <div class="field">
-          <label class="lbl-coral">Holiday Day</label>
+          <label>Holiday Day</label>
           <input type="number" id="holidayDay" placeholder="0" min="0" step="1">
         </div>
         <div class="field">
-          <label class="lbl-indigo">On-Call Hours</label>
+          <label>On-Call Hours</label>
           <input type="number" id="oncall" placeholder="0" min="0" step="0.5">
         </div>
       </div>
@@ -406,45 +399,47 @@
       </div>
     </div>
 
-    <!-- Input Form -->
+    <!-- Full width Name -->
+    <div class="field" style="margin-bottom: 10px;">
+      <label>Name</label>
+      <input type="text" id="b_name" placeholder="Full name" style="text-align:left;">
+    </div>
+
+    <!-- Input Form Grid -->
     <div class="grid-wrap">
       <div class="col col-left">
         <div class="field">
-          <label class="lbl-orange">Name</label>
-          <input type="text" id="b_name" placeholder="Full name" style="text-align:left;">
-        </div>
-        <div class="field">
-          <label class="lbl-orange">Gross Salary (ETB)</label>
+          <label>Gross Salary (ETB)</label>
           <input type="number" id="b_salary" placeholder="0" min="0" step="0.01">
         </div>
         <div class="field">
-          <label class="lbl-blue">Normal Night</label>
+          <label>Normal Night</label>
           <input type="number" id="b_normalNight" placeholder="0" min="0" step="1">
         </div>
         <div class="field">
-          <label class="lbl-magenta">Weekend Night</label>
+          <label>Weekend Night</label>
           <input type="number" id="b_weekendNight" placeholder="0" min="0" step="1">
         </div>
         <div class="field">
-          <label class="lbl-red">Holiday Night</label>
+          <label>Holiday Night</label>
           <input type="number" id="b_holidayNight" placeholder="0" min="0" step="1">
         </div>
       </div>
       <div class="col col-right">
         <div class="field">
-          <label class="lbl-green">Normal Day</label>
+          <label>Normal Day</label>
           <input type="number" id="b_normalDay" placeholder="0" min="0" step="1">
         </div>
         <div class="field">
-          <label class="lbl-teal">Weekend Day</label>
+          <label>Weekend Day</label>
           <input type="number" id="b_weekendDay" placeholder="0" min="0" step="1">
         </div>
         <div class="field">
-          <label class="lbl-coral">Holiday Day</label>
+          <label>Holiday Day</label>
           <input type="number" id="b_holidayDay" placeholder="0" min="0" step="1">
         </div>
         <div class="field">
-          <label class="lbl-indigo">On-Call Hours</label>
+          <label>On-Call Hours</label>
           <input type="number" id="b_oncall" placeholder="0" min="0" step="0.5">
         </div>
       </div>
@@ -561,18 +556,30 @@ function calculateSingle() {
 function addPersonToList() {
   if (people.length >= MAX_PEOPLE) return;
 
-  // Get values from form
+  const nameVal = document.getElementById('b_name').value.trim();
+  const salaryVal = numVal(document.getElementById('b_salary'));
+  const normalNight = numVal(document.getElementById('b_normalNight'));
+  const weekendNight = numVal(document.getElementById('b_weekendNight'));
+  const holidayNight = numVal(document.getElementById('b_holidayNight'));
+  const normalDay = numVal(document.getElementById('b_normalDay'));
+  const weekendDay = numVal(document.getElementById('b_weekendDay'));
+  const holidayDay = numVal(document.getElementById('b_holidayDay'));
+  const oncall = numVal(document.getElementById('b_oncall'));
+
+  // Feature 3: Prevent completely empty rows
+  const totalHours = (normalNight*12) + (weekendNight*30) + (holidayNight*37.5) + (normalDay*8) + (weekendDay*16) + (holidayDay*20) + oncall;
+  
+  if (nameVal === '' && salaryVal === 0 && totalHours === 0) {
+    alert("Please enter at least a Name, a Salary, or some Shift Hours before adding.");
+    return;
+  }
+
   const p = {
     id: Date.now(),
-    name: document.getElementById('b_name').value || `Person ${people.length + 1}`,
-    salary:        document.getElementById('b_salary').value,
-    normalNight:   document.getElementById('b_normalNight').value,
-    weekendNight:  document.getElementById('b_weekendNight').value,
-    holidayNight:  document.getElementById('b_holidayNight').value,
-    normalDay:     document.getElementById('b_normalDay').value,
-    weekendDay:    document.getElementById('b_weekendDay').value,
-    holidayDay:    document.getElementById('b_holidayDay').value,
-    oncall:        document.getElementById('b_oncall').value
+    name: nameVal || `Person ${people.length + 1}`,
+    salary: salaryVal,
+    normalNight, weekendNight, holidayNight,
+    normalDay, weekendDay, holidayDay, oncall
   };
 
   // Add to array
@@ -616,6 +623,9 @@ function renderTable() {
     document.getElementById('bulkHours').textContent = `0 hrs`;
     document.getElementById('bulkPay').textContent = `0.00 ETB`;
     document.getElementById('payRowBulk').classList.add('hidden-pay');
+    addBtn.textContent = `ADD`;
+    addBtn.disabled = false;
+    document.getElementById('capNote').style.display = 'none';
     return;
   }
 
@@ -626,13 +636,7 @@ function renderTable() {
   tbody.innerHTML = '';
 
   people.forEach((p, i) => {
-    const numP = {
-      salary: parseFloat(p.salary)||0, normalNight: parseFloat(p.normalNight)||0,
-      weekendNight: parseFloat(p.weekendNight)||0, holidayNight: parseFloat(p.holidayNight)||0,
-      normalDay: parseFloat(p.normalDay)||0, weekendDay: parseFloat(p.weekendDay)||0,
-      holidayDay: parseFloat(p.holidayDay)||0, oncall: parseFloat(p.oncall)||0
-    };
-    const { totalHours, pay } = computePerson(numP);
+    const { totalHours, pay } = computePerson(p);
     totalHrs += totalHours;
     totalPay += pay;
 
@@ -640,8 +644,8 @@ function renderTable() {
     tr.innerHTML = `
       <td>${i + 1}</td>
       <td>${escapeHtml(p.name)}</td>
-      <td>${numP.salary > 0 ? formatMoney(numP.salary) : '—'}</td>
-      <td>${formatHours(numP.oncall)}</td>
+      <td>${p.salary > 0 ? formatMoney(p.salary) : '—'}</td>
+      <td>${formatHours(p.oncall)}</td>
       <td class="hrs">${formatHours(totalHours)}</td>
       <td class="pay">${pay > 0 ? formatMoney(pay) : '—'}</td>
       <td><button class="del-row-btn" onclick="deletePerson(${p.id})">🗑</button></td>
@@ -650,7 +654,7 @@ function renderTable() {
   });
 
   // Grand total row
-  const totalOnCall = people.reduce((s, p) => s + (parseFloat(p.oncall)||0), 0);
+  const totalOnCall = people.reduce((s, p) => s + (p.oncall || 0), 0);
   const totalRow = document.createElement('tr');
   totalRow.className = 'total-row';
   totalRow.innerHTML = `
@@ -701,15 +705,9 @@ function exportExcel() {
 
   let tOnCall = 0, tHrs = 0, tPay = 0;
   people.forEach((p, i) => {
-    const numP = {
-      salary: parseFloat(p.salary)||0, normalNight: parseFloat(p.normalNight)||0,
-      weekendNight: parseFloat(p.weekendNight)||0, holidayNight: parseFloat(p.holidayNight)||0,
-      normalDay: parseFloat(p.normalDay)||0, weekendDay: parseFloat(p.weekendDay)||0,
-      holidayDay: parseFloat(p.holidayDay)||0, oncall: parseFloat(p.oncall)||0
-    };
-    const { totalHours, pay } = computePerson(numP);
-    tOnCall += numP.oncall; tHrs += totalHours; tPay += pay;
-    csv += `${i+1},"${p.name.replace(/"/g, '""')}",${numP.salary.toFixed(2)},${formatHours(numP.oncall)},${formatHours(totalHours)},${pay.toFixed(2)}\n`;
+    const { totalHours, pay } = computePerson(p);
+    tOnCall += p.oncall; tHrs += totalHours; tPay += pay;
+    csv += `${i+1},"${p.name.replace(/"/g, '""')}",${p.salary.toFixed(2)},${formatHours(p.oncall)},${formatHours(totalHours)},${pay.toFixed(2)}\n`;
   });
   
   csv += `,"Grand Total","",${formatHours(tOnCall)},${formatHours(tHrs)},${tPay.toFixed(2)}\n`;
@@ -746,20 +744,14 @@ function exportWord() {
 
   let tOnCall = 0, tHrs = 0, tPay = 0;
   people.forEach((p, i) => {
-    const numP = {
-      salary: parseFloat(p.salary)||0, normalNight: parseFloat(p.normalNight)||0,
-      weekendNight: parseFloat(p.weekendNight)||0, holidayNight: parseFloat(p.holidayNight)||0,
-      normalDay: parseFloat(p.normalDay)||0, weekendDay: parseFloat(p.weekendDay)||0,
-      holidayDay: parseFloat(p.holidayDay)||0, oncall: parseFloat(p.oncall)||0
-    };
-    const { totalHours, pay } = computePerson(numP);
-    tOnCall += numP.oncall; tHrs += totalHours; tPay += pay;
+    const { totalHours, pay } = computePerson(p);
+    tOnCall += p.oncall; tHrs += totalHours; tPay += pay;
     
     html += `<tr>
       <td>${i+1}</td>
       <td>${escapeHtml(p.name)}</td>
-      <td>${numP.salary > 0 ? formatMoney(numP.salary) : '—'}</td>
-      <td>${formatHours(numP.oncall)}</td>
+      <td>${p.salary > 0 ? formatMoney(p.salary) : '—'}</td>
+      <td>${formatHours(p.oncall)}</td>
       <td>${formatHours(totalHours)}</td>
       <td>${pay > 0 ? formatMoney(pay) : '—'}</td>
     </tr>`;
@@ -808,7 +800,7 @@ function saveState() {
       const el = document.getElementById(id);
       if (el) single[id] = el.value;
     });
-    localStorage.setItem('ot_state_v2', JSON.stringify({
+    localStorage.setItem('ot_state_v3', JSON.stringify({
       mode: currentMode,
       single,
       people
@@ -818,7 +810,7 @@ function saveState() {
 
 function loadState() {
   try {
-    const raw = localStorage.getItem('ot_state_v2');
+    const raw = localStorage.getItem('ot_state_v3');
     if (!raw) return;
     const s = JSON.parse(raw);
     if (s.mode) setMode(s.mode);
