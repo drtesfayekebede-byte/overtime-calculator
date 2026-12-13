@@ -2,20 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>⚕️ Overtime Calculator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>⚕️ Overtime Calculator — Ethiopia</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#7b2ff7">
 <link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family: 'Poppins', sans-serif;
     background: linear-gradient(135deg, #7b2ff7 0%, #ff2d95 35%, #ff8c00 65%, #00c9a7 100%);
     background-attachment: fixed;
     min-height: 100vh;
-    padding: 20px 15px 40px;
+    padding: 16px 12px 28px;
     display: flex;
     justify-content: center;
     align-items: flex-start;
@@ -23,75 +24,142 @@
 
   .card {
     width: 100%;
-    max-width: 560px;
-    background: rgba(255,255,255,0.92);
+    max-width: 520px;
+    background: rgba(255,255,255,0.94);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-    border-radius: 24px;
-    padding: 28px 22px 26px;
+    border-radius: 26px;
+    padding: 18px 16px 20px;
     box-shadow: 0 20px 60px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,255,255,0.4) inset;
   }
 
+  /* ---------- HEADER ---------- */
   h1 {
     text-align: center;
     font-weight: 900;
-    font-size: 26px;
+    font-size: 20px;
     line-height: 1.2;
     background: linear-gradient(90deg, #00c9a7, #7b2ff7, #ff2d95);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-    margin-bottom: 6px;
-    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+    letter-spacing: 0.4px;
   }
   .subtitle {
     text-align: center;
     font-weight: 700;
-    font-size: 13px;
+    font-size: 11px;
     color: #00b3a0;
-    margin-bottom: 22px;
+    margin-bottom: 14px;
   }
 
-  .section-title {
+  /* ---------- RESULT SCREEN (TOP) ---------- */
+  .screen {
+    background: linear-gradient(145deg, #1e1e3a, #2a2a52);
+    border-radius: 18px;
+    padding: 16px 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.35),
+                inset 0 2px 8px rgba(0,0,0,0.4),
+                inset 0 -1px 0 rgba(255,255,255,0.08);
+    position: relative;
+    overflow: hidden;
+  }
+  .screen::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 40%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.07), transparent);
+    pointer-events: none;
+  }
+
+  .screen-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 6px 2px;
+  }
+  .screen-row + .screen-row {
+    border-top: 1px dashed rgba(255,255,255,0.15);
+    margin-top: 4px;
+    padding-top: 10px;
+  }
+
+  .screen-label {
+    font-size: 10px;
     font-weight: 800;
-    font-size: 15px;
-    margin: 18px 0 10px;
-    letter-spacing: 0.3px;
-  }
-  .section-title.night {
-    background: linear-gradient(90deg, #7b2ff7, #2a5298);
-    -webkit-background-clip: text; background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-  .section-title.day {
-    background: linear-gradient(90deg, #ff8c00, #ff2d95);
-    -webkit-background-clip: text; background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-  .section-title.oncall {
-    background: linear-gradient(90deg, #00c9a7, #2a5298);
-    -webkit-background-clip: text; background-clip: text;
-    -webkit-text-fill-color: transparent;
+    font-style: italic;
+    color: #9aa0c9;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
   }
 
-  .panel {
-    border-radius: 16px;
-    padding: 14px 14px 8px;
-    margin-bottom: 6px;
+  .screen-value {
+    font-size: 24px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 0.5px;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.15;
+    transition: all 0.25s;
   }
-  .panel.salary  { background: #fff8e1; }
-  .panel.night   { background: #f0e9ff; }
-  .panel.day     { background: #e3fff2; }
-  .panel.oncall  { background: #e0f4ff; }
+  .screen-hours .screen-value {
+    background-image: linear-gradient(90deg, #00c9a7, #4cd964);
+    filter: drop-shadow(0 0 8px rgba(0,201,167,0.5));
+  }
+  .screen-pay .screen-value {
+    background-image: linear-gradient(90deg, #ff8c00, #ff2d95, #7b2ff7);
+    filter: drop-shadow(0 0 8px rgba(255,45,149,0.45));
+  }
+  .screen-pay.hidden-pay .screen-value {
+    -webkit-text-fill-color: #6b6b8a;
+    background: none;
+    filter: none;
+    font-size: 14px;
+  }
 
-  .field { margin-bottom: 12px; }
+  .screen.flash .screen-value { transform: scale(1.08); }
+
+  /* ---------- TWO-COLUMN GRID ---------- */
+  .grid-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    position: relative;
+    margin-bottom: 14px;
+  }
+  .grid-wrap::after {
+    content: '';
+    position: absolute;
+    top: 4px; bottom: 4px;
+    left: 50%;
+    width: 1px;
+    background: linear-gradient(180deg, transparent, #d8d8e8, transparent);
+    transform: translateX(-0.5px);
+  }
+  .col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0 8px;
+  }
+  .col-left  { padding-left: 0; }
+  .col-right { padding-right: 0; }
+
+  /* ---------- FIELD ---------- */
   .field label {
     display: block;
     font-weight: 800;
-    font-size: 13px;
-    margin-bottom: 5px;
+    font-size: 10.5px;
+    margin-bottom: 4px;
     font-style: italic;
     letter-spacing: 0.2px;
+    line-height: 1.2;
+    min-height: 25px;
   }
   .lbl-orange  { color: #e67300; }
   .lbl-blue    { color: #1e6bff; }
@@ -104,18 +172,19 @@
 
   .field input {
     width: 100%;
-    padding: 11px 14px;
-    font-size: 16px;
+    padding: 9px 10px;
+    font-size: 15px;
     font-weight: 800;
-    font-family: inherit;
+    font-family: 'Poppins', sans-serif;
     color: #2a2a4a;
     background: #ffffff;
-    border: 2px solid #d8d8e8;
-    border-radius: 12px;
+    border: 2px solid #e0e0f0;
+    border-radius: 11px;
     outline: none;
     transition: all 0.2s;
+    text-align: center;
   }
-  .field input::placeholder { color: #b3b3c9; font-weight: 600; font-style: italic; }
+  .field input::placeholder { color: #c0c0d8; font-weight: 600; font-style: italic; }
   .field input:focus {
     border-color: #7b2ff7;
     box-shadow: 0 0 0 4px rgba(123,47,247,0.18);
@@ -124,14 +193,14 @@
   .field input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
   .field input[type=number] { -moz-appearance: textfield; }
 
+  /* ---------- FULL-WIDTH BUTTON ---------- */
   .calc-btn {
     width: 100%;
-    margin-top: 20px;
     padding: 16px;
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 900;
     font-style: italic;
-    letter-spacing: 1px;
+    letter-spacing: 1.2px;
     color: #fff;
     background: linear-gradient(90deg, #ff2d95, #ff8c00, #ffd700);
     background-size: 200% 100%;
@@ -140,64 +209,33 @@
     cursor: pointer;
     box-shadow: 0 8px 24px rgba(255,80,140,0.45);
     transition: all 0.25s;
+    animation: shimmer 3s ease infinite;
   }
-  .calc-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(255,80,140,0.6); }
-  .calc-btn:active { transform: translateY(0); }
+  .calc-btn:hover  { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(255,80,140,0.6); }
+  .calc-btn:active { transform: translateY(0) scale(0.98); }
+  @keyframes shimmer {
+    0%,100% { background-position: 0% 50%; }
+    50%     { background-position: 100% 50%; }
+  }
 
-  .results {
+  /* ---------- WARNING ---------- */
+  .warn {
     display: none;
-    margin-top: 22px;
-    padding: 22px 16px;
-    border-radius: 20px;
-    background: rgba(255,255,255,0.95);
-    box-shadow: 0 0 0 3px transparent,
-                0 0 0 3px #ff2d95,
-                0 0 24px rgba(123,47,247,0.45);
-    text-align: center;
-  }
-  .results.show { display: block; animation: pop 0.35s ease; }
-  @keyframes pop {
-    0%   { transform: scale(0.94); opacity: 0; }
-    100% { transform: scale(1);    opacity: 1; }
-  }
-
-  .res-label {
-    font-size: 13px;
-    font-weight: 800;
-    font-style: italic;
-    color: #8a8aa8;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    margin-bottom: 2px;
-  }
-  .res-value {
-    font-size: 32px;
-    font-weight: 900;
-    font-style: italic;
-    line-height: 1.15;
-    letter-spacing: 0.5px;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-  .res-hours .res-value {
-    background-image: linear-gradient(90deg, #00c9a7, #4cd964);
-    filter: drop-shadow(0 2px 6px rgba(0,201,167,0.35));
-  }
-  .res-pay {
-    margin-top: 16px;
-    padding-top: 16px;
-    border-top: 2px dashed #e0e0f0;
-  }
-  .res-pay .res-value {
-    font-size: 34px;
-    background-image: linear-gradient(90deg, #ff8c00, #ff2d95, #7b2ff7);
-    filter: drop-shadow(0 2px 8px rgba(255,45,149,0.35));
-  }
-
-  .note {
-    margin-top: 18px;
+    margin-top: 10px;
+    padding: 9px 12px;
+    background: #fff4e0;
+    border-left: 4px solid #ffb300;
+    border-radius: 8px;
     font-size: 11px;
+    font-weight: 700;
+    font-style: italic;
+    color: #a06800;
+  }
+
+  /* ---------- FOOTER NOTE ---------- */
+  .note {
+    margin-top: 14px;
+    font-size: 10px;
     font-weight: 600;
     font-style: italic;
     color: #8a8aa8;
@@ -205,17 +243,9 @@
     line-height: 1.5;
   }
 
-  .warn {
-    display: none;
-    margin-top: 12px;
-    padding: 10px 14px;
-    background: #fff4e0;
-    border-left: 4px solid #ffb300;
-    border-radius: 8px;
-    font-size: 12px;
-    font-weight: 700;
-    font-style: italic;
-    color: #a06800;
+  @media (max-width: 340px) {
+    .screen-value { font-size: 20px; }
+    .field label  { font-size: 10px; min-height: 24px; }
   }
 </style>
 </head>
@@ -225,67 +255,65 @@
   <h1>⚕️ OVERTIME CALCULATOR ⚕️</h1>
   <p class="subtitle">For Health Professionals in Ethiopia</p>
 
-  <div class="panel salary">
-    <div class="field">
-      <label class="lbl-orange">Gross Salary (ETB) — optional</label>
-      <input type="number" id="salary" placeholder="Optional" min="0" step="0.01">
+  <!-- ===== RESULT SCREEN (TOP) ===== -->
+  <div class="screen" id="screen">
+    <div class="screen-row screen-hours">
+      <span class="screen-label">Total Hours</span>
+      <span class="screen-value" id="screenHours">0 hrs</span>
+    </div>
+    <div class="screen-row screen-pay hidden-pay" id="payRow">
+      <span class="screen-label">Total Pay</span>
+      <span class="screen-value" id="screenPay">Enter salary</span>
     </div>
   </div>
 
-  <p class="section-title night">🌙 Night Shifts (12 hrs)</p>
-  <div class="panel night">
-    <div class="field">
-      <label class="lbl-blue">Normal Night (Sun–Thu)</label>
-      <input type="number" id="normalNight" placeholder="0" min="0" step="1">
+  <!-- ===== TWO-COLUMN INPUTS ===== -->
+  <div class="grid-wrap">
+    <!-- LEFT COLUMN -->
+    <div class="col col-left">
+      <div class="field">
+        <label class="lbl-orange">Gross Salary (ETB)<br><span style="font-weight:600;">optional</span></label>
+        <input type="number" id="salary" placeholder="Optional" min="0" step="0.01">
+      </div>
+      <div class="field">
+        <label class="lbl-blue">Normal Night<br>(Sun–Thu)</label>
+        <input type="number" id="normalNight" placeholder="0" min="0" step="1">
+      </div>
+      <div class="field">
+        <label class="lbl-magenta">Weekend Night<br>(Fri–Sat)</label>
+        <input type="number" id="weekendNight" placeholder="0" min="0" step="1">
+      </div>
+      <div class="field">
+        <label class="lbl-red">Holiday Night</label>
+        <input type="number" id="holidayNight" placeholder="0" min="0" step="1">
+      </div>
     </div>
-    <div class="field">
-      <label class="lbl-magenta">Weekend Night (Fri–Sat)</label>
-      <input type="number" id="weekendNight" placeholder="0" min="0" step="1">
-    </div>
-    <div class="field">
-      <label class="lbl-red">Holiday Night</label>
-      <input type="number" id="holidayNight" placeholder="0" min="0" step="1">
+
+    <!-- RIGHT COLUMN -->
+    <div class="col col-right">
+      <div class="field">
+        <label class="lbl-green">Normal Day /<br>Day-Call (Mon–Fri)</label>
+        <input type="number" id="normalDay" placeholder="0" min="0" step="1">
+      </div>
+      <div class="field">
+        <label class="lbl-teal">Weekend Day<br>(Sat–Sun)</label>
+        <input type="number" id="weekendDay" placeholder="0" min="0" step="1">
+      </div>
+      <div class="field">
+        <label class="lbl-coral">Holiday Day</label>
+        <input type="number" id="holidayDay" placeholder="0" min="0" step="1">
+      </div>
+      <div class="field">
+        <label class="lbl-indigo">On-Call Hours</label>
+        <input type="number" id="oncall" placeholder="0" min="0" step="0.5">
+      </div>
     </div>
   </div>
 
-  <p class="section-title day">☀️ Day Shifts (8 hrs)</p>
-  <div class="panel day">
-    <div class="field">
-      <label class="lbl-green">Normal Day / Day-Call (Mon–Fri)</label>
-      <input type="number" id="normalDay" placeholder="0" min="0" step="1">
-    </div>
-    <div class="field">
-      <label class="lbl-teal">Weekend Day (Sat–Sun)</label>
-      <input type="number" id="weekendDay" placeholder="0" min="0" step="1">
-    </div>
-    <div class="field">
-      <label class="lbl-coral">Holiday Day</label>
-      <input type="number" id="holidayDay" placeholder="0" min="0" step="1">
-    </div>
-  </div>
-
-  <p class="section-title oncall">📞 On-Call Hours</p>
-  <div class="panel oncall">
-    <div class="field">
-      <label class="lbl-indigo">Total On-Call Hours</label>
-      <input type="number" id="oncall" placeholder="0" min="0" step="0.5">
-    </div>
-  </div>
-
+  <!-- ===== FULL-WIDTH BUTTON ===== -->
   <button class="calc-btn" onclick="calculate()">CALCULATE</button>
 
   <div class="warn" id="warn"></div>
-
-  <div class="results" id="results">
-    <div class="res-hours">
-      <div class="res-label">Total Overtime Hours</div>
-      <div class="res-value" id="totalHours">0 hrs</div>
-    </div>
-    <div class="res-pay" id="payBlock" style="display:none;">
-      <div class="res-label">Total Overtime Pay</div>
-      <div class="res-value" id="totalPay">0 ETB</div>
-    </div>
-  </div>
 
   <p class="note">
     ⓘ Hourly rate = Gross Salary ÷ 240 · Per Ethiopian Labor Proclamation 1156/2019
@@ -293,68 +321,77 @@
 </div>
 
 <script>
-function getNum(id) {
-  const v = parseFloat(document.getElementById(id).value);
-  return isNaN(v) || v < 0 ? 0 : v;
-}
-
-function calculate() {
-  const normalNight  = getNum('normalNight');
-  const weekendNight = getNum('weekendNight');
-  const holidayNight = getNum('holidayNight');
-  const normalDay    = getNum('normalDay');
-  const weekendDay   = getNum('weekendDay');
-  const holidayDay   = getNum('holidayDay');
-  const oncall       = getNum('oncall');
-  const salary       = getNum('salary');
-
-  const shiftHours =
-      normalNight  * 12
-    + weekendNight * 30
-    + holidayNight * 37.5
-    + normalDay    * 8
-    + weekendDay   * 16
-    + holidayDay   * 20;
-
-  const totalHours = shiftHours + oncall;
-
-  const results = document.getElementById('results');
-  const payBlock = document.getElementById('payBlock');
-  const warnEl   = document.getElementById('warn');
-
-  document.getElementById('totalHours').textContent = formatHours(totalHours) + ' hrs';
-
-  if (salary > 0) {
-    const hourlyRate = salary / 240;
-    const totalPay   = totalHours * hourlyRate;
-    document.getElementById('totalPay').textContent = formatMoney(totalPay) + ' ETB';
-    payBlock.style.display = 'block';
-  } else {
-    payBlock.style.display = 'none';
+  // Register service worker (for PWA install)
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    });
   }
 
-  results.classList.add('show');
-
-  if (totalHours === 0) {
-    warnEl.textContent = '⚠ No shift counts or on-call hours entered — total is 0.';
-    warnEl.style.display = 'block';
-  } else {
-    warnEl.style.display = 'none';
+  function getNum(id) {
+    const v = parseFloat(document.getElementById(id).value);
+    return isNaN(v) || v < 0 ? 0 : v;
   }
-}
 
-function formatHours(n) {
-  return Number.isInteger(n) ? n.toString() : n.toFixed(2).replace(/\.?0+$/, '');
-}
+  function calculate() {
+    const normalNight  = getNum('normalNight');
+    const weekendNight = getNum('weekendNight');
+    const holidayNight = getNum('holidayNight');
+    const normalDay    = getNum('normalDay');
+    const weekendDay   = getNum('weekendDay');
+    const holidayDay   = getNum('holidayDay');
+    const oncall       = getNum('oncall');
+    const salary       = getNum('salary');
 
-function formatMoney(n) {
-  return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-}
+    const shiftHours =
+        normalNight  * 12
+      + weekendNight * 30
+      + holidayNight * 37.5
+      + normalDay    * 8
+      + weekendDay   * 16
+      + holidayDay   * 20;
 
-// Register Service Worker for offline usage
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js');
-}
+    const totalHours = shiftHours + oncall;
+
+    const screenHoursEl = document.getElementById('screenHours');
+    const screenPayEl   = document.getElementById('screenPay');
+    const payRow        = document.getElementById('payRow');
+    const screen        = document.getElementById('screen');
+    const warnEl        = document.getElementById('warn');
+
+    screenHoursEl.textContent = formatHours(totalHours) + ' hrs';
+
+    if (salary > 0) {
+      const hourlyRate = salary / 240;
+      const totalPay   = totalHours * hourlyRate;
+      screenPayEl.textContent = formatMoney(totalPay) + ' ETB';
+      payRow.classList.remove('hidden-pay');
+    } else {
+      screenPayEl.textContent = 'Enter salary';
+      payRow.classList.add('hidden-pay');
+    }
+
+    screen.classList.add('flash');
+    setTimeout(() => screen.classList.remove('flash'), 300);
+
+    if (totalHours === 0) {
+      warnEl.textContent = '⚠ No shift counts or on-call hours entered — total is 0.';
+      warnEl.style.display = 'block';
+    } else {
+      warnEl.style.display = 'none';
+    }
+  }
+
+  function formatHours(n) {
+    return Number.isInteger(n) ? n.toString() : n.toFixed(2).replace(/\.?0+$/, '');
+  }
+
+  function formatMoney(n) {
+    return n.toLocaleString('en-US', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+  }
 </script>
 
 </body>
