@@ -1,3 +1,10 @@
+Here is the complete, full code in a single file.
+
+I have kept the outer background black and the calculator card the vibrant ocean gradient. All text colors and font weights are exactly as you wanted. The bulk mode and export features are fully included.
+
+Save this as index.html and push it to your GitHub repository:
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,6 +18,7 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
+  /* 1. OUTER BACKGROUND IS PURE BLACK */
   body {
     font-family: 'Poppins', sans-serif;
     background: #000000;
@@ -20,19 +28,16 @@
     display: flex;
     justify-content: center;
     align-items: flex-start;
-    color-scheme: dark;
   }
 
+  /* 2. CALCULATOR CARD IS THE OCEAN GRADIENT */
   .card {
     width: 100%;
     max-width: 520px;
-    background: #0d0d12;
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    background: linear-gradient(135deg, #7b2ff7 0%, #ff2d95 35%, #ff8c00 65%, #00c9a7 100%);
     border-radius: 26px;
     padding: 18px 16px 20px;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.08) inset;
-    border: 1px solid #1c1c26;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.3) inset;
   }
 
   h1 {
@@ -46,20 +51,22 @@
     -webkit-text-fill-color: transparent;
     margin-bottom: 2px;
     letter-spacing: 0.4px;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
   }
   .subtitle {
     text-align: center;
     font-weight: 700;
     font-size: 11px;
-    color: #00b3a0;
+    color: #00b3a0; 
     margin-bottom: 14px;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.4);
   }
 
-  /* ---------- MODE TOGGLE ---------- */
+  /* MODE TOGGLE */
   .mode-toggle {
     display: flex;
-    background: #16161f;
-    border: 1px solid #2a2a3a;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.2);
     border-radius: 14px;
     padding: 4px;
     margin-bottom: 14px;
@@ -73,7 +80,7 @@
     font-style: italic;
     font-size: 12px;
     letter-spacing: 0.3px;
-    color: #8a8aa8;
+    color: #d0d0e0;
     background: transparent;
     border: none;
     border-radius: 10px;
@@ -82,13 +89,13 @@
   }
   .mode-toggle button.active {
     color: #fff;
-    background: linear-gradient(90deg, #ff2d95, #ff8c00);
-    box-shadow: 0 4px 14px rgba(255,80,140,0.4);
+    background: #000000;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.4);
   }
 
   #singleSection.hide, #bulkSection.hide { display: none; }
 
-  /* ---------- SCREEN ---------- */
+  /* RESULT SCREEN */
   .screen {
     background: linear-gradient(145deg, #101018, #181824);
     border-radius: 18px;
@@ -155,7 +162,7 @@
   }
   .screen.flash .screen-value { transform: scale(1.08); }
 
-  /* ---------- TWO-COLUMN GRID (single mode) ---------- */
+  /* GRID */
   .grid-wrap {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -169,13 +176,14 @@
     top: 4px; bottom: 4px;
     left: 50%;
     width: 1px;
-    background: linear-gradient(180deg, transparent, #2a2a3a, transparent);
+    background: linear-gradient(180deg, transparent, rgba(255,255,255,0.3), transparent);
     transform: translateX(-0.5px);
   }
   .col { display: flex; flex-direction: column; gap: 10px; padding: 0 8px; }
   .col-left  { padding-left: 0; }
   .col-right { padding-right: 0; }
 
+  /* EXACT TEXT COLORS AND FONT WEIGHTS */
   .field label {
     display: block;
     font-weight: 800;
@@ -185,7 +193,9 @@
     letter-spacing: 0.2px;
     line-height: 1.2;
     min-height: 25px;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.4);
   }
+
   .lbl-orange  { color: #ffa733; }
   .lbl-blue    { color: #4d8bff; }
   .lbl-magenta { color: #ff4dc4; }
@@ -195,31 +205,31 @@
   .lbl-coral   { color: #ff8080; }
   .lbl-indigo  { color: #7d6fff; }
 
+  /* INPUTS (WHITE) */
   .field input {
     width: 100%;
     padding: 9px 10px;
     font-size: 15px;
     font-weight: 800;
     font-family: 'Poppins', sans-serif;
-    color: #f0f0ff;
-    background: #16161f;
-    border: 2px solid #2a2a3a;
+    color: #2a2a4a;
+    background: #ffffff;
+    border: 2px solid #d8d8e8;
     border-radius: 11px;
     outline: none;
     transition: all 0.2s;
     text-align: center;
   }
-  .field input::placeholder { color: #4a4a5e; font-weight: 600; font-style: italic; }
+  .field input::placeholder { color: #b3b3c9; font-weight: 600; font-style: italic; }
   .field input:focus {
     border-color: #7b2ff7;
     box-shadow: 0 0 0 4px rgba(123,47,247,0.28);
-    background: #1a1a26;
   }
   .field input::-webkit-outer-spin-button,
   .field input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
   .field input[type=number] { -moz-appearance: textfield; }
 
-  /* ---------- BUTTONS ---------- */
+  /* BUTTONS */
   .calc-btn {
     width: 100%;
     padding: 16px;
@@ -264,10 +274,10 @@
   .add-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(0,201,167,0.55); }
   .add-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-  /* ---------- PERSON CARD ---------- */
+  /* PERSON CARD */
   .person-card {
-    background: #12121a;
-    border: 1px solid #24243a;
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(255,255,255,0.2);
     border-radius: 16px;
     padding: 14px;
     margin-bottom: 12px;
@@ -283,9 +293,7 @@
     font-size: 12px;
     font-weight: 900;
     font-style: italic;
-    background: linear-gradient(90deg, #7b2ff7, #ff2d95);
-    -webkit-background-clip: text; background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: #fff;
   }
   .delete-btn {
     background: #2a1a1f;
@@ -306,17 +314,13 @@
     gap: 8px;
   }
   .person-grid .full { grid-column: 1 / -1; }
-  .person-grid label {
-    font-size: 9.5px;
-    min-height: auto;
-    margin-bottom: 3px;
-  }
+  .person-grid label { font-size: 9.5px; min-height: auto; margin-bottom: 3px; }
   .person-grid input { font-size: 13px; padding: 7px 8px; }
 
   .person-subtotal {
     margin-top: 10px;
     padding-top: 10px;
-    border-top: 1px dashed #2a2a3a;
+    border-top: 1px dashed rgba(255,255,255,0.2);
     display: flex;
     justify-content: space-between;
     font-size: 11px;
@@ -326,12 +330,13 @@
   .person-subtotal .st-hrs { color: #00d9b5; }
   .person-subtotal .st-pay { color: #ff7ac4; }
 
-  /* ---------- RESULTS TABLE ---------- */
+  /* RESULTS TABLE */
   .results-table-wrap {
     margin-top: 14px;
     overflow-x: auto;
     border-radius: 14px;
-    border: 1px solid #24243a;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(0,0,0,0.4);
   }
   table.results {
     width: 100%;
@@ -340,8 +345,8 @@
     min-width: 460px;
   }
   table.results th {
-    background: #16161f;
-    color: #9aa0c9;
+    background: rgba(0,0,0,0.6);
+    color: #d0d0e0;
     font-weight: 800;
     font-style: italic;
     text-transform: uppercase;
@@ -349,21 +354,21 @@
     letter-spacing: 0.4px;
     padding: 9px 6px;
     text-align: left;
-    border-bottom: 1px solid #24243a;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
   }
   table.results th:first-child { text-align: center; width: 28px; }
   table.results td {
     padding: 8px 6px;
-    color: #d0d0e0;
+    color: #fff;
     font-weight: 700;
-    border-bottom: 1px solid #1c1c26;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
     white-space: nowrap;
   }
-  table.results td:first-child { text-align: center; color: #6a6a85; }
+  table.results td:first-child { text-align: center; color: #aaa; }
   table.results td.hrs { color: #00d9b5; font-weight: 800; }
   table.results td.pay { color: #ff7ac4; font-weight: 800; }
   table.results tr.total-row td {
-    background: #16161f;
+    background: rgba(0,0,0,0.6);
     font-weight: 900;
     font-style: italic;
     border-bottom: none;
@@ -371,7 +376,7 @@
   table.results tr.total-row td.hrs { color: #4cd964; }
   table.results tr.total-row td.pay { color: #ff8c00; }
 
-  /* ---------- EXPORT BUTTONS ---------- */
+  /* EXPORT BUTTONS */
   .export-row {
     display: flex;
     gap: 10px;
@@ -393,7 +398,6 @@
   .btn-excel { background: linear-gradient(90deg, #1d6f42, #2ecc71); box-shadow: 0 5px 16px rgba(46,204,113,0.35); }
   .btn-word  { background: linear-gradient(90deg, #2a5298, #4d8bff); box-shadow: 0 5px 16px rgba(77,139,255,0.35); }
   .export-row button:hover { transform: translateY(-1px); }
-  .export-row button:disabled { opacity: 0.4; cursor: not-allowed; }
 
   .clear-btn {
     width: 100%;
@@ -403,20 +407,20 @@
     font-size: 11px;
     font-weight: 800;
     font-style: italic;
-    color: #ff5c5c;
-    background: transparent;
-    border: 1px solid #3a1f28;
+    color: #ffb3b3;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.2);
     border-radius: 12px;
     cursor: pointer;
   }
-  .clear-btn:hover { background: #1a0f14; }
+  .clear-btn:hover { background: rgba(0,0,0,0.5); }
 
-  /* ---------- MISC ---------- */
+  /* MISC */
   .warn {
     display: none;
     margin-top: 10px;
     padding: 9px 12px;
-    background: #2a1e00;
+    background: rgba(0,0,0,0.5);
     border-left: 4px solid #ffb300;
     border-radius: 8px;
     font-size: 11px;
@@ -437,7 +441,7 @@
     font-size: 11px;
     font-weight: 700;
     font-style: italic;
-    color: #6a6a85;
+    color: #e0e0f0;
     padding: 18px 10px;
   }
 
@@ -446,7 +450,7 @@
     font-size: 10px;
     font-weight: 600;
     font-style: italic;
-    color: #6a6a85;
+    color: #e0e0f0;
     text-align: center;
     line-height: 1.5;
   }
@@ -580,23 +584,8 @@ if ('serviceWorker' in navigator) {
 
 /* ================= CONSTANTS & STATE ================= */
 const MAX_PEOPLE = 25;
-const HOUR_MAP = {
-  normalNight: 12, weekendNight: 30, holidayNight: 37.5,
-  normalDay: 8, weekendDay: 16, holidayDay: 20
-};
-const FIELD_LABELS = {
-  salary: 'Gross Salary', normalNight: 'Normal Night', weekendNight: 'Weekend Night',
-  holidayNight: 'Holiday Night', normalDay: 'Normal Day', weekendDay: 'Weekend Day',
-  holidayDay: 'Holiday Day', oncall: 'On-Call Hours'
-};
-const FIELD_COLORS = {
-  salary: 'lbl-orange', normalNight: 'lbl-blue', weekendNight: 'lbl-magenta',
-  holidayNight: 'lbl-red', normalDay: 'lbl-green', weekendDay: 'lbl-teal',
-  holidayDay: 'lbl-coral', oncall: 'lbl-indigo'
-};
-
 let currentMode = 'single';
-let people = [];   // { id, name, salary, normalNight, ... }
+let people = []; 
 
 /* ================= MODE SWITCH ================= */
 function setMode(mode) {
@@ -782,7 +771,6 @@ function renderPeople() {
     list.appendChild(card);
   });
 
-  // Update add button + cap note
   const addBtn = document.getElementById('addPersonBtn');
   addBtn.textContent = `+ ADD PERSON (${people.length} / ${MAX_PEOPLE})`;
   addBtn.disabled = people.length >= MAX_PEOPLE;
@@ -826,7 +814,6 @@ function updateBulkSummary() {
                 oncall: v.oncall, hrs: totalHours, pay });
   });
 
-  // Summary screen
   document.getElementById('bulkHoursLabel').textContent = `Total Hours (${people.length})`;
   document.getElementById('bulkHours').textContent = formatHours(totalHrs) + ' hrs';
   document.getElementById('bulkPay').textContent = formatMoney(totalPay) + ' ETB';
@@ -834,7 +821,6 @@ function updateBulkSummary() {
   if (people.length > 0) payRow.classList.remove('hidden-pay');
   else payRow.classList.add('hidden-pay');
 
-  // Results table
   const resultsArea = document.getElementById('resultsArea');
   const tbody = document.getElementById('resultsBody');
   if (people.length === 0) {
@@ -857,7 +843,6 @@ function updateBulkSummary() {
     tbody.appendChild(tr);
   });
 
-  // Grand total row
   const totalOnCall = rows.reduce((s, r) => s + r.oncall, 0);
   const totalRow = document.createElement('tr');
   totalRow.className = 'total-row';
@@ -875,7 +860,6 @@ function updateBulkSummary() {
 function clearAll() {
   if (!confirm('Delete all people and clear all fields? This cannot be undone.')) return;
   people = [];
-  // Also clear single mode fields
   ['salary','normalNight','weekendNight','holidayNight',
    'normalDay','weekendDay','holidayDay','oncall'].forEach(id => {
     const el = document.getElementById(id);
@@ -1043,7 +1027,6 @@ function loadState() {
   } catch (e) {}
 }
 
-/* Auto-save single-mode fields as user types */
 ['salary','normalNight','weekendNight','holidayNight',
  'normalDay','weekendDay','holidayDay','oncall'].forEach(id => {
   const el = document.getElementById(id);
@@ -1057,3 +1040,4 @@ if (people.length === 0) renderPeople();
 
 </body>
 </html>
+```
