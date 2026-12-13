@@ -173,18 +173,17 @@
   .col-left  { padding-left: 0; }
   .col-right { padding-right: 0; }
 
-  /* FIELDS (WHITE BOLD ITALIC LABELS) */
+  /* FIELDS (BLACK VERY BOLD ITALIC LABELS) */
   .field label {
     display: block;
-    font-weight: 800;
-    font-size: 10.5px;
+    font-weight: 900; /* Very bold */
+    font-size: 11px;
     margin-bottom: 4px;
     font-style: italic;
     letter-spacing: 0.2px;
     line-height: 1.2;
     min-height: 24px;
-    color: #000000;
-    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+    color: #000000; /* Pure Black */
   }
 
   .field input {
@@ -341,7 +340,7 @@
     <div class="grid-wrap">
       <div class="col col-left">
         <div class="field">
-          <label>Gross Salary (ETB)<br><span style="font-weight:600;">optional</span></label>
+          <label>Gross Salary (ETB)<br><span style="font-weight:900;">optional</span></label>
           <input type="number" id="salary" placeholder="Optional" min="0" step="0.01">
         </div>
         <div class="field">
@@ -359,7 +358,7 @@
       </div>
       <div class="col col-right">
         <div class="field">
-          <label>Normal Day</label>
+          <label>Normal Day<br>(Mon–Fri)</label>
           <input type="number" id="normalDay" placeholder="0" min="0" step="1">
         </div>
         <div class="field">
@@ -409,11 +408,11 @@
           <input type="number" id="b_salary" placeholder="0" min="0" step="0.01">
         </div>
         <div class="field">
-          <label>Normal Night</label>
+          <label>Normal Night<br>(Sun–Thu)</label>
           <input type="number" id="b_normalNight" placeholder="0" min="0" step="1">
         </div>
         <div class="field">
-          <label>Weekend Night</label>
+          <label>Weekend Night<br>(Fri–Sat)</label>
           <input type="number" id="b_weekendNight" placeholder="0" min="0" step="1">
         </div>
         <div class="field">
@@ -423,11 +422,11 @@
       </div>
       <div class="col col-right">
         <div class="field">
-          <label>Normal Day</label>
+          <label>Normal Day<br>(Mon–Fri)</label>
           <input type="number" id="b_normalDay" placeholder="0" min="0" step="1">
         </div>
         <div class="field">
-          <label>Weekend Day</label>
+          <label>Weekend Day<br>(Sat–Sun)</label>
           <input type="number" id="b_weekendDay" placeholder="0" min="0" step="1">
         </div>
         <div class="field">
