@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<!-- viewport-fit=cover allows the app to draw under the status bar -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>⚕️ Overtime Calculator — Ethiopia</title>
 <link rel="manifest" href="manifest.json">
@@ -12,37 +11,31 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
-  /* FORCE BLACK STATUS BAR & FIXED SCREEN */
   html, body {
     height: 100dvh;
     width: 100vw;
-    margin: 0;
-    padding: 0;
-    overflow: hidden; /* Prevents the whole page from bouncing */
-    background-color: #000000; /* Black background */
+    margin: 0; padding: 0;
+    overflow: hidden;
+    background-color: #000000;
     color-scheme: dark;
     font-family: 'Poppins', sans-serif;
   }
 
-  /* Add padding to the top so the card doesn't hit the status bar */
   body {
     padding-top: env(safe-area-inset-top, 0px);
     display: flex;
     justify-content: center;
   }
 
-  /* THE COLORFUL CARD */
   .card {
     width: 100%;
     max-width: 480px;
-    height: 100dvh; /* Fills the screen exactly */
-    overflow-y: auto; /* Allows scrolling inside the app */
+    height: 100dvh;
+    overflow-y: auto;
     background: linear-gradient(135deg, #7b2ff7 0%, #ff2d95 35%, #ff8c00 65%, #00c9a7 100%);
     padding: 16px 14px 30px;
     box-shadow: inset 0 0 0 1px rgba(255,255,255,0.3);
   }
-
-  /* Hide scrollbar for a native app feel */
   .card::-webkit-scrollbar { display: none; }
   .card { -ms-overflow-style: none; scrollbar-width: none; }
 
@@ -56,7 +49,6 @@
     background-clip: text;
     -webkit-text-fill-color: transparent;
     margin-bottom: 2px;
-    letter-spacing: 0.2px;
     filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
   }
   .subtitle {
@@ -85,7 +77,6 @@
     font-weight: 800;
     font-style: italic;
     font-size: 11px;
-    letter-spacing: 0.2px;
     color: #d0d0e0;
     background: transparent;
     border: none;
@@ -107,9 +98,7 @@
     border-radius: 16px;
     padding: 14px 14px;
     margin-bottom: 14px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.6),
-                inset 0 2px 8px rgba(0,0,0,0.6),
-                inset 0 -1px 0 rgba(255,255,255,0.06);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.6), inset 0 2px 8px rgba(0,0,0,0.6), inset 0 -1px 0 rgba(255,255,255,0.06);
     position: relative;
     overflow: hidden;
     border: 1px solid #1f1f2e;
@@ -183,7 +172,6 @@
   .col-left  { padding-left: 0; }
   .col-right { padding-right: 0; }
 
-  /* FIELDS */
   .field label {
     display: block;
     font-weight: 800;
@@ -255,66 +243,25 @@
 
   .add-btn {
     width: 100%;
-    padding: 12px;
+    padding: 14px;
     font-family: 'Poppins', sans-serif;
-    font-size: 13px;
-    font-weight: 800;
+    font-size: 15px;
+    font-weight: 900;
     font-style: italic;
+    letter-spacing: 1px;
     color: #fff;
     background: linear-gradient(90deg, #00c9a7, #2a5298);
     border: none;
-    border-radius: 12px;
+    border-radius: 14px;
     cursor: pointer;
     box-shadow: 0 6px 20px rgba(0,201,167,0.4);
-    margin-bottom: 12px;
+    margin-bottom: 16px;
   }
-
-  /* PERSON CARD */
-  .person-card {
-    background: rgba(0,0,0,0.4);
-    border: 1px solid rgba(255,255,255,0.2);
-    border-radius: 14px;
-    padding: 12px;
-    margin-bottom: 12px;
-  }
-  .person-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 8px;
-  }
-  .person-title { font-size: 11px; font-weight: 900; font-style: italic; color: #fff; }
-  .delete-btn {
-    background: #2a1a1f; color: #ff5c5c; border: 1px solid #4a2a30;
-    border-radius: 6px; padding: 4px 8px; font-size: 10px; font-weight: 800;
-    cursor: pointer; font-family: 'Poppins', sans-serif;
-  }
-
-  .person-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px;
-  }
-  .person-grid .full { grid-column: 1 / -1; }
-  .person-grid label { font-size: 9px; min-height: auto; margin-bottom: 3px; }
-  .person-grid input { font-size: 12px; padding: 6px; }
-
-  .person-subtotal {
-    margin-top: 8px;
-    padding-top: 8px;
-    border-top: 1px dashed rgba(255,255,255,0.2);
-    display: flex;
-    justify-content: space-between;
-    font-size: 10.5px;
-    font-weight: 800;
-    font-style: italic;
-  }
-  .person-subtotal .st-hrs { color: #00d9b5; }
-  .person-subtotal .st-pay { color: #ff7ac4; }
+  .add-btn:active { transform: translateY(0) scale(0.98); }
 
   /* RESULTS TABLE */
   .results-table-wrap {
-    margin-top: 12px;
+    margin-top: 10px;
     overflow-x: auto;
     border-radius: 12px;
     border: 1px solid rgba(255,255,255,0.2);
@@ -344,6 +291,10 @@
   }
   table.results tr.total-row td.hrs { color: #4cd964; }
   table.results tr.total-row td.pay { color: #ff8c00; }
+  
+  .del-row-btn {
+    background: transparent; border: none; cursor: pointer; font-size: 14px; padding: 0 4px;
+  }
 
   /* EXPORT BUTTONS */
   .export-row { display: flex; gap: 8px; margin-top: 12px; }
@@ -438,34 +389,77 @@
     </div>
 
     <button class="calc-btn" onclick="calculateSingle()">CALCULATE</button>
-    <div class="warn" id="warnSingle"></div>
   </div>
 
   <!-- ================= BULK MODE ================= -->
   <div id="bulkSection" class="hide">
+    
+    <!-- Grand Total Screen -->
     <div class="screen" id="screenBulk">
       <div class="screen-row screen-hours">
-        <span class="screen-label" id="bulkHoursLabel">Total Hours (0)</span>
+        <span class="screen-label" id="bulkHoursLabel">Grand Total Hours (0)</span>
         <span class="screen-value" id="bulkHours">0 hrs</span>
       </div>
       <div class="screen-row screen-pay hidden-pay" id="payRowBulk">
-        <span class="screen-label">Total Pay</span>
+        <span class="screen-label">Grand Total Pay</span>
         <span class="screen-value" id="bulkPay">0.00 ETB</span>
       </div>
     </div>
 
+    <!-- Input Form -->
+    <div class="grid-wrap">
+      <div class="col col-left">
+        <div class="field">
+          <label class="lbl-orange">Name</label>
+          <input type="text" id="b_name" placeholder="Full name" style="text-align:left;">
+        </div>
+        <div class="field">
+          <label class="lbl-orange">Gross Salary (ETB)</label>
+          <input type="number" id="b_salary" placeholder="0" min="0" step="0.01">
+        </div>
+        <div class="field">
+          <label class="lbl-blue">Normal Night</label>
+          <input type="number" id="b_normalNight" placeholder="0" min="0" step="1">
+        </div>
+        <div class="field">
+          <label class="lbl-magenta">Weekend Night</label>
+          <input type="number" id="b_weekendNight" placeholder="0" min="0" step="1">
+        </div>
+        <div class="field">
+          <label class="lbl-red">Holiday Night</label>
+          <input type="number" id="b_holidayNight" placeholder="0" min="0" step="1">
+        </div>
+      </div>
+      <div class="col col-right">
+        <div class="field">
+          <label class="lbl-green">Normal Day</label>
+          <input type="number" id="b_normalDay" placeholder="0" min="0" step="1">
+        </div>
+        <div class="field">
+          <label class="lbl-teal">Weekend Day</label>
+          <input type="number" id="b_weekendDay" placeholder="0" min="0" step="1">
+        </div>
+        <div class="field">
+          <label class="lbl-coral">Holiday Day</label>
+          <input type="number" id="b_holidayDay" placeholder="0" min="0" step="1">
+        </div>
+        <div class="field">
+          <label class="lbl-indigo">On-Call Hours</label>
+          <input type="number" id="b_oncall" placeholder="0" min="0" step="0.5">
+        </div>
+      </div>
+    </div>
+
     <div class="cap-note" id="capNote" style="display:none;">⚠ Maximum 25 people reached</div>
-    <button class="add-btn" id="addPersonBtn" onclick="addPerson()">+ ADD PERSON (0 / 25)</button>
+    <button class="add-btn" id="addPersonBtn" onclick="addPersonToList()">ADD</button>
 
-    <div id="personList"></div>
-    <div class="empty-note" id="emptyNote">No people added yet.<br>Tap "+ Add Person" to start.</div>
-
+    <!-- Results Table -->
     <div id="resultsArea" style="display:none;">
       <div class="results-table-wrap">
         <table class="results" id="resultsTable">
           <thead>
             <tr>
-              <th>#</th><th>Name</th><th>Gross</th><th>On-Call</th><th>Hrs</th><th>Pay</th>
+              <th>#</th><th>Name</th><th>Gross</th><th>On-Call</th><th>Hrs</th><th>Pay</th><th></th>
             </tr>
           </thead>
           <tbody id="resultsBody"></tbody>
@@ -476,9 +470,9 @@
         <button class="btn-excel" onclick="exportExcel()">📥 Excel</button>
         <button class="btn-word" onclick="exportWord()">📄 Word</button>
       </div>
+      <button class="clear-btn" onclick="clearAll()">🗑 Clear All Data</button>
     </div>
-
-    <button class="clear-btn" onclick="clearAll()">🗑 Clear All</button>
+    <div class="empty-note" id="emptyNote">No people added yet.<br>Fill the form and tap "ADD".</div>
   </div>
 
   <p class="note">
@@ -560,227 +554,132 @@ function calculateSingle() {
     payEl.textContent = 'Enter salary';
     payRow.classList.add('hidden-pay');
   }
-
-  flashScreen('screenSingle');
-
-  const warnEl = document.getElementById('warnSingle');
-  if (totalHours === 0) {
-    warnEl.textContent = '⚠ No shift counts or on-call hours entered — total is 0.';
-    warnEl.style.display = 'block';
-  } else {
-    warnEl.style.display = 'none';
-  }
   saveState();
 }
 
-function flashScreen(id) {
-  const s = document.getElementById(id);
-  s.classList.add('flash');
-  setTimeout(() => s.classList.remove('flash'), 300);
-}
-
 /* ================= BULK MODE ================= */
-function addPerson() {
+function addPersonToList() {
   if (people.length >= MAX_PEOPLE) return;
-  people.push({
-    id: Date.now() + Math.random(),
-    name: '', salary: '', normalNight: '', weekendNight: '', holidayNight: '',
-    normalDay: '', weekendDay: '', holidayDay: '', oncall: ''
-  });
-  renderPeople();
+
+  // Get values from form
+  const p = {
+    id: Date.now(),
+    name: document.getElementById('b_name').value || `Person ${people.length + 1}`,
+    salary:        document.getElementById('b_salary').value,
+    normalNight:   document.getElementById('b_normalNight').value,
+    weekendNight:  document.getElementById('b_weekendNight').value,
+    holidayNight:  document.getElementById('b_holidayNight').value,
+    normalDay:     document.getElementById('b_normalDay').value,
+    weekendDay:    document.getElementById('b_weekendDay').value,
+    holidayDay:    document.getElementById('b_holidayDay').value,
+    oncall:        document.getElementById('b_oncall').value
+  };
+
+  // Add to array
+  people.push(p);
+  
+  // Clear form
+  document.getElementById('b_name').value = '';
+  document.getElementById('b_salary').value = '';
+  document.getElementById('b_normalNight').value = '';
+  document.getElementById('b_weekendNight').value = '';
+  document.getElementById('b_holidayNight').value = '';
+  document.getElementById('b_normalDay').value = '';
+  document.getElementById('b_weekendDay').value = '';
+  document.getElementById('b_holidayDay').value = '';
+  document.getElementById('b_oncall').value = '';
+
+  // Focus back on name for fast entry
+  document.getElementById('b_name').focus();
+
+  // Update UI
+  renderTable();
   saveState();
 }
 
 function deletePerson(id) {
   people = people.filter(p => p.id !== id);
-  renderPeople();
+  renderTable();
   saveState();
 }
 
-function updatePerson(id, field, value) {
-  const p = people.find(x => x.id === id);
-  if (!p) return;
-  p[field] = value;
-  updateSubtals();
-  updateBulkSummary();
-  saveState();
-}
-
-function renderPeople() {
-  const list = document.getElementById('personList');
-  list.innerHTML = '';
-  document.getElementById('emptyNote').style.display = people.length ? 'none' : 'block';
-
-  people.forEach((p, i) => {
-    const card = document.createElement('div');
-    card.className = 'person-card';
-    card.innerHTML = `
-      <div class="person-header">
-        <span class="person-title">Person ${i + 1}</span>
-        <button class="delete-btn" onclick="deletePerson(${p.id})">🗑 Delete</button>
-      </div>
-      <div class="person-grid">
-        <div class="field full">
-          <label class="lbl-orange">Name</label>
-          <input type="text" data-id="${p.id}" data-field="name"
-                 value="${escapeHtml(p.name)}" placeholder="Full name"
-                 style="text-align:left;" oninput="updatePerson(${p.id},'name',this.value)">
-        </div>
-        <div class="field full">
-          <label class="lbl-orange">Gross Salary (ETB)</label>
-          <input type="number" data-id="${p.id}" data-field="salary"
-                 value="${p.salary}" placeholder="0" min="0" step="0.01"
-                 oninput="updatePerson(${p.id},'salary',this.value)">
-        </div>
-        <div class="field">
-          <label class="lbl-blue">Normal Night</label>
-          <input type="number" data-id="${p.id}" data-field="normalNight"
-                 value="${p.normalNight}" placeholder="0" min="0"
-                 oninput="updatePerson(${p.id},'normalNight',this.value)">
-        </div>
-        <div class="field">
-          <label class="lbl-magenta">Weekend Night</label>
-          <input type="number" data-id="${p.id}" data-field="weekendNight"
-                 value="${p.weekendNight}" placeholder="0" min="0"
-                 oninput="updatePerson(${p.id},'weekendNight',this.value)">
-        </div>
-        <div class="field">
-          <label class="lbl-red">Holiday Night</label>
-          <input type="number" data-id="${p.id}" data-field="holidayNight"
-                 value="${p.holidayNight}" placeholder="0" min="0"
-                 oninput="updatePerson(${p.id},'holidayNight',this.value)">
-        </div>
-        <div class="field">
-          <label class="lbl-green">Normal Day</label>
-          <input type="number" data-id="${p.id}" data-field="normalDay"
-                 value="${p.normalDay}" placeholder="0" min="0"
-                 oninput="updatePerson(${p.id},'normalDay',this.value)">
-        </div>
-        <div class="field">
-          <label class="lbl-teal">Weekend Day</label>
-          <input type="number" data-id="${p.id}" data-field="weekendDay"
-                 value="${p.weekendDay}" placeholder="0" min="0"
-                 oninput="updatePerson(${p.id},'weekendDay',this.value)">
-        </div>
-        <div class="field">
-          <label class="lbl-coral">Holiday Day</label>
-          <input type="number" data-id="${p.id}" data-field="holidayDay"
-                 value="${p.holidayDay}" placeholder="0" min="0"
-                 oninput="updatePerson(${p.id},'holidayDay',this.value)">
-        </div>
-        <div class="field">
-          <label class="lbl-indigo">On-Call Hours</label>
-          <input type="number" data-id="${p.id}" data-field="oncall"
-                 value="${p.oncall}" placeholder="0" min="0" step="0.5"
-                 oninput="updatePerson(${p.id},'oncall',this.value)">
-        </div>
-      </div>
-      <div class="person-subtotal">
-        <span class="st-hrs" id="st-hrs-${p.id}">0 hrs</span>
-        <span class="st-pay" id="st-pay-${p.id}">0.00 ETB</span>
-      </div>
-    `;
-    list.appendChild(card);
-  });
-
-  const addBtn = document.getElementById('addPersonBtn');
-  addBtn.textContent = `+ ADD PERSON (${people.length} / ${MAX_PEOPLE})`;
-  addBtn.disabled = people.length >= MAX_PEOPLE;
-  document.getElementById('capNote').style.display = people.length >= MAX_PEOPLE ? 'block' : 'none';
-
-  updateSubtals();
-  updateBulkSummary();
-}
-
-function updateSubtals() {
-  people.forEach(p => {
-    const v = makeNumericPerson(p);
-    const { totalHours, pay } = computePerson(v);
-    const hEl = document.getElementById('st-hrs-' + p.id);
-    const pEl = document.getElementById('st-pay-' + p.id);
-    if (hEl) hEl.textContent = formatHours(totalHours) + ' hrs';
-    if (pEl) pEl.textContent = pay > 0 ? formatMoney(pay) + ' ETB' : '— ETB';
-  });
-}
-
-function makeNumericPerson(p) {
-  const conv = v => { const n = parseFloat(v); return isNaN(n) || n < 0 ? 0 : n; };
-  return {
-    salary: conv(p.salary), normalNight: conv(p.normalNight),
-    weekendNight: conv(p.weekendNight), holidayNight: conv(p.holidayNight),
-    normalDay: conv(p.normalDay), weekendDay: conv(p.weekendDay),
-    holidayDay: conv(p.holidayDay), oncall: conv(p.oncall)
-  };
-}
-
-function updateBulkSummary() {
-  let totalHrs = 0, totalPay = 0;
-  const rows = [];
-
-  people.forEach((p, i) => {
-    const v = makeNumericPerson(p);
-    const { totalHours, pay } = computePerson(v);
-    totalHrs += totalHours;
-    totalPay += pay;
-    rows.push({ idx: i + 1, name: p.name || `Person ${i + 1}`, salary: v.salary,
-                oncall: v.oncall, hrs: totalHours, pay });
-  });
-
-  document.getElementById('bulkHoursLabel').textContent = `Total Hours (${people.length})`;
-  document.getElementById('bulkHours').textContent = formatHours(totalHrs) + ' hrs';
-  document.getElementById('bulkPay').textContent = formatMoney(totalPay) + ' ETB';
-  const payRow = document.getElementById('payRowBulk');
-  if (people.length > 0) payRow.classList.remove('hidden-pay');
-  else payRow.classList.add('hidden-pay');
-
+function renderTable() {
   const resultsArea = document.getElementById('resultsArea');
+  const emptyNote = document.getElementById('emptyNote');
   const tbody = document.getElementById('resultsBody');
+  const addBtn = document.getElementById('addPersonBtn');
+
   if (people.length === 0) {
     resultsArea.style.display = 'none';
+    emptyNote.style.display = 'block';
+    document.getElementById('bulkHoursLabel').textContent = `Grand Total Hours (0)`;
+    document.getElementById('bulkHours').textContent = `0 hrs`;
+    document.getElementById('bulkPay').textContent = `0.00 ETB`;
+    document.getElementById('payRowBulk').classList.add('hidden-pay');
     return;
   }
-  resultsArea.style.display = 'block';
 
+  resultsArea.style.display = 'block';
+  emptyNote.style.display = 'none';
+  
+  let totalHrs = 0, totalPay = 0;
   tbody.innerHTML = '';
-  rows.forEach(r => {
+
+  people.forEach((p, i) => {
+    const numP = {
+      salary: parseFloat(p.salary)||0, normalNight: parseFloat(p.normalNight)||0,
+      weekendNight: parseFloat(p.weekendNight)||0, holidayNight: parseFloat(p.holidayNight)||0,
+      normalDay: parseFloat(p.normalDay)||0, weekendDay: parseFloat(p.weekendDay)||0,
+      holidayDay: parseFloat(p.holidayDay)||0, oncall: parseFloat(p.oncall)||0
+    };
+    const { totalHours, pay } = computePerson(numP);
+    totalHrs += totalHours;
+    totalPay += pay;
+
     const tr = document.createElement('tr');
     tr.innerHTML = `
-      <td>${r.idx}</td>
-      <td>${escapeHtml(r.name)}</td>
-      <td>${r.salary > 0 ? formatMoney(r.salary) : '—'}</td>
-      <td>${formatHours(r.oncall)}</td>
-      <td class="hrs">${formatHours(r.hrs)}</td>
-      <td class="pay">${r.pay > 0 ? formatMoney(r.pay) : '—'}</td>
+      <td>${i + 1}</td>
+      <td>${escapeHtml(p.name)}</td>
+      <td>${numP.salary > 0 ? formatMoney(numP.salary) : '—'}</td>
+      <td>${formatHours(numP.oncall)}</td>
+      <td class="hrs">${formatHours(totalHours)}</td>
+      <td class="pay">${pay > 0 ? formatMoney(pay) : '—'}</td>
+      <td><button class="del-row-btn" onclick="deletePerson(${p.id})">🗑</button></td>
     `;
     tbody.appendChild(tr);
   });
 
-  const totalOnCall = rows.reduce((s, r) => s + r.oncall, 0);
+  // Grand total row
+  const totalOnCall = people.reduce((s, p) => s + (parseFloat(p.oncall)||0), 0);
   const totalRow = document.createElement('tr');
   totalRow.className = 'total-row';
   totalRow.innerHTML = `
     <td>Σ</td>
-    <td>Grand Total</td>
+    <td>Total</td>
     <td>—</td>
     <td>${formatHours(totalOnCall)}</td>
     <td class="hrs">${formatHours(totalHrs)}</td>
     <td class="pay">${formatMoney(totalPay)}</td>
+    <td></td>
   `;
   tbody.appendChild(totalRow);
+
+  // Update top screen
+  document.getElementById('bulkHoursLabel').textContent = `Grand Total Hours (${people.length})`;
+  document.getElementById('bulkHours').textContent = formatHours(totalHrs) + ' hrs';
+  document.getElementById('bulkPay').textContent = formatMoney(totalPay) + ' ETB';
+  document.getElementById('payRowBulk').classList.remove('hidden-pay');
+
+  // Update button
+  addBtn.textContent = `ADD (${people.length} / ${MAX_PEOPLE})`;
+  addBtn.disabled = people.length >= MAX_PEOPLE;
+  document.getElementById('capNote').style.display = people.length >= MAX_PEOPLE ? 'block' : 'none';
 }
 
 function clearAll() {
-  if (!confirm('Delete all people and clear all fields? This cannot be undone.')) return;
+  if (!confirm('Delete all people and clear the table? This cannot be undone.')) return;
   people = [];
-  ['salary','normalNight','weekendNight','holidayNight',
-   'normalDay','weekendDay','holidayDay','oncall'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.value = '';
-  });
-  document.getElementById('screenHours').textContent = '0 hrs';
-  document.getElementById('screenPay').textContent = 'Enter salary';
-  document.getElementById('payRowSingle').classList.add('hidden-pay');
-  renderPeople();
+  renderTable();
   saveState();
 }
 
@@ -791,54 +690,36 @@ function escapeHtml(s) {
 }
 
 /* ================= EXPORT ================= */
-function buildExportRows() {
-  const rows = [];
-  let totalOnCall = 0, totalHrs = 0, totalPay = 0;
-  people.forEach((p, i) => {
-    const v = makeNumericPerson(p);
-    const { totalHours, pay } = computePerson(v);
-    totalOnCall += v.oncall;
-    totalHrs += totalHours;
-    totalPay += pay;
-    rows.push({
-      idx: i + 1,
-      name: p.name || `Person ${i + 1}`,
-      salary: v.salary,
-      oncall: v.oncall,
-      hrs: totalHours,
-      pay: pay
-    });
-  });
-  return { rows, totalOnCall, totalHrs, totalPay };
-}
-
-function todayString() {
-  const d = new Date();
-  return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' });
-}
-
 function exportExcel() {
   if (people.length === 0) { alert('Add at least one person first.'); return; }
-  const { rows, totalOnCall, totalHrs, totalPay } = buildExportRows();
-
+  
   let csv = '';
   csv += '"Overtime Calculation Report"\n';
   csv += `"Date: ${todayString()}"\n`;
   csv += '"Health Professionals in Ethiopia"\n\n';
   csv += '"#","Name","Gross Salary (ETB)","On-Call (hrs)","Total Hours","Total Pay (ETB)"\n';
 
-  rows.forEach(r => {
-    csv += `${r.idx},"${r.name.replace(/"/g, '""')}",${r.salary.toFixed(2)},${formatHours(r.oncall)},${formatHours(r.hrs)},${r.pay.toFixed(2)}\n`;
+  let tOnCall = 0, tHrs = 0, tPay = 0;
+  people.forEach((p, i) => {
+    const numP = {
+      salary: parseFloat(p.salary)||0, normalNight: parseFloat(p.normalNight)||0,
+      weekendNight: parseFloat(p.weekendNight)||0, holidayNight: parseFloat(p.holidayNight)||0,
+      normalDay: parseFloat(p.normalDay)||0, weekendDay: parseFloat(p.weekendDay)||0,
+      holidayDay: parseFloat(p.holidayDay)||0, oncall: parseFloat(p.oncall)||0
+    };
+    const { totalHours, pay } = computePerson(numP);
+    tOnCall += numP.oncall; tHrs += totalHours; tPay += pay;
+    csv += `${i+1},"${p.name.replace(/"/g, '""')}",${numP.salary.toFixed(2)},${formatHours(numP.oncall)},${formatHours(totalHours)},${pay.toFixed(2)}\n`;
   });
-  csv += `,"Grand Total","",${formatHours(totalOnCall)},${formatHours(totalHrs)},${totalPay.toFixed(2)}\n`;
+  
+  csv += `,"Grand Total","",${formatHours(tOnCall)},${formatHours(tHrs)},${tPay.toFixed(2)}\n`;
 
   downloadFile(csv, `overtime_${dateFilePart()}.csv`, 'text/csv;charset=utf-8;');
 }
 
 function exportWord() {
   if (people.length === 0) { alert('Add at least one person first.'); return; }
-  const { rows, totalOnCall, totalHrs, totalPay } = buildExportRows();
-
+  
   let html = `
     <html xmlns:o="urn:schemas-microsoft-com:office:office"
           xmlns:w="urn:schemas-microsoft-com:office:word"
@@ -863,22 +744,32 @@ function exportWord() {
       </tr></thead>
       <tbody>`;
 
-  rows.forEach(r => {
+  let tOnCall = 0, tHrs = 0, tPay = 0;
+  people.forEach((p, i) => {
+    const numP = {
+      salary: parseFloat(p.salary)||0, normalNight: parseFloat(p.normalNight)||0,
+      weekendNight: parseFloat(p.weekendNight)||0, holidayNight: parseFloat(p.holidayNight)||0,
+      normalDay: parseFloat(p.normalDay)||0, weekendDay: parseFloat(p.weekendDay)||0,
+      holidayDay: parseFloat(p.holidayDay)||0, oncall: parseFloat(p.oncall)||0
+    };
+    const { totalHours, pay } = computePerson(numP);
+    tOnCall += numP.oncall; tHrs += totalHours; tPay += pay;
+    
     html += `<tr>
-      <td>${r.idx}</td>
-      <td>${escapeHtml(r.name)}</td>
-      <td>${r.salary > 0 ? formatMoney(r.salary) : '—'}</td>
-      <td>${formatHours(r.oncall)}</td>
-      <td>${formatHours(r.hrs)}</td>
-      <td>${r.pay > 0 ? formatMoney(r.pay) : '—'}</td>
+      <td>${i+1}</td>
+      <td>${escapeHtml(p.name)}</td>
+      <td>${numP.salary > 0 ? formatMoney(numP.salary) : '—'}</td>
+      <td>${formatHours(numP.oncall)}</td>
+      <td>${formatHours(totalHours)}</td>
+      <td>${pay > 0 ? formatMoney(pay) : '—'}</td>
     </tr>`;
   });
 
   html += `<tr class="total">
       <td>Σ</td><td>Grand Total</td><td>—</td>
-      <td>${formatHours(totalOnCall)}</td>
-      <td>${formatHours(totalHrs)}</td>
-      <td>${formatMoney(totalPay)}</td>
+      <td>${formatHours(tOnCall)}</td>
+      <td>${formatHours(tHrs)}</td>
+      <td>${formatMoney(tPay)}</td>
     </tr>
     </tbody></table>
     </body></html>`;
@@ -889,6 +780,11 @@ function exportWord() {
 function dateFilePart() {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+
+function todayString() {
+  const d = new Date();
+  return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' });
 }
 
 function downloadFile(content, filename, mime) {
@@ -912,7 +808,7 @@ function saveState() {
       const el = document.getElementById(id);
       if (el) single[id] = el.value;
     });
-    localStorage.setItem('ot_state_v1', JSON.stringify({
+    localStorage.setItem('ot_state_v2', JSON.stringify({
       mode: currentMode,
       single,
       people
@@ -922,7 +818,7 @@ function saveState() {
 
 function loadState() {
   try {
-    const raw = localStorage.getItem('ot_state_v1');
+    const raw = localStorage.getItem('ot_state_v2');
     if (!raw) return;
     const s = JSON.parse(raw);
     if (s.mode) setMode(s.mode);
@@ -934,7 +830,7 @@ function loadState() {
     }
     if (Array.isArray(s.people)) {
       people = s.people;
-      renderPeople();
+      renderTable();
     }
   } catch (e) {}
 }
@@ -947,7 +843,7 @@ function loadState() {
 
 /* ================= INIT ================= */
 loadState();
-if (people.length === 0) renderPeople();
+if (people.length === 0) renderTable();
 </script>
 
 </body>
