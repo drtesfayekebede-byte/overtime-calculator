@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ot-calc-v4';
+const CACHE_NAME = 'ot-calc-v5';
 const ASSETS = [
   '/',
   '/index.html',
