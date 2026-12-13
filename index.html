@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<!-- viewport-fit=cover allows the app to draw under the status bar -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>⚕️ Overtime Calculator — Ethiopia</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#000000">
@@ -11,27 +12,39 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
-  /* 1. OUTER BACKGROUND IS PURE BLACK */
-  body {
+  /* FORCE BLACK STATUS BAR & FIXED SCREEN */
+  html, body {
+    height: 100dvh;
+    width: 100vw;
+    margin: 0;
+    padding: 0;
+    overflow: hidden; /* Prevents the whole page from bouncing */
+    background-color: #000000; /* Black background */
+    color-scheme: dark;
     font-family: 'Poppins', sans-serif;
-    background: #000000;
-    background-attachment: fixed;
-    min-height: 100vh;
-    padding: 12px 10px 20px;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
   }
 
-  /* 2. CALCULATOR CARD IS THE OCEAN GRADIENT */
+  /* Add padding to the top so the card doesn't hit the status bar */
+  body {
+    padding-top: env(safe-area-inset-top, 0px);
+    display: flex;
+    justify-content: center;
+  }
+
+  /* THE COLORFUL CARD */
   .card {
     width: 100%;
     max-width: 480px;
+    height: 100dvh; /* Fills the screen exactly */
+    overflow-y: auto; /* Allows scrolling inside the app */
     background: linear-gradient(135deg, #7b2ff7 0%, #ff2d95 35%, #ff8c00 65%, #00c9a7 100%);
-    border-radius: 24px;
-    padding: 16px 14px 18px;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.3) inset;
+    padding: 16px 14px 30px;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.3);
   }
+
+  /* Hide scrollbar for a native app feel */
+  .card::-webkit-scrollbar { display: none; }
+  .card { -ms-overflow-style: none; scrollbar-width: none; }
 
   h1 {
     text-align: center;
