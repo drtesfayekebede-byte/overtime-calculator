@@ -51,6 +51,7 @@
     margin-bottom: 2px;
     filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
   }
+  
   .subtitle {
     text-align: center;
     font-weight: 700;
@@ -58,6 +59,7 @@
     color: #00b3a0; 
     margin-bottom: 12px;
     text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+    line-height: 1.3;
   }
 
   /* MODE TOGGLE (DEEP BLACK-TEAL ACTIVE) */
@@ -176,14 +178,14 @@
   /* FIELDS (BLACK VERY BOLD ITALIC LABELS) */
   .field label {
     display: block;
-    font-weight: 900; /* Very bold */
+    font-weight: 900;
     font-size: 11px;
     margin-bottom: 4px;
     font-style: italic;
     letter-spacing: 0.2px;
     line-height: 1.2;
     min-height: 24px;
-    color: #000000; /* Pure Black */
+    color: #000000;
   }
 
   .field input {
@@ -233,6 +235,22 @@
     0%,100% { background-position: 0% 50%; }
     50%     { background-position: 100% 50%; }
   }
+
+  .clear-single-btn {
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    font-style: italic;
+    color: #fff;
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 12px;
+    cursor: pointer;
+  }
+  .clear-single-btn:active { transform: scale(0.98); }
 
   .add-btn {
     width: 100%;
@@ -316,7 +334,7 @@
 
 <div class="card">
   <h1>⚕️ OVERTIME CALCULATOR ⚕️</h1>
-  <p class="subtitle">For Health Professionals in Ethiopia</p>
+  <p class="subtitle">For health professional.<br><span style="font-size: 10px; opacity: 0.85;">Gundomeskel Hospital</span></p>
 
   <!-- MODE TOGGLE -->
   <div class="mode-toggle">
@@ -377,6 +395,7 @@
     </div>
 
     <button class="calc-btn" onclick="calculateSingle()">CALCULATE</button>
+    <button class="clear-single-btn" onclick="clearSingle()">🗑 CLEAR</button>
   </div>
 
   <!-- ================= BULK MODE ================= -->
@@ -544,6 +563,16 @@ function calculateSingle() {
     payEl.textContent = 'Enter salary';
     payRow.classList.add('hidden-pay');
   }
+  saveState();
+}
+
+function clearSingle() {
+  ['salary','normalNight','weekendNight','holidayNight','normalDay','weekendDay','holidayDay','oncall'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('screenHours').textContent = '0 hrs';
+  document.getElementById('screenPay').textContent = 'Enter salary';
+  document.getElementById('payRowSingle').classList.add('hidden-pay');
   saveState();
 }
 
